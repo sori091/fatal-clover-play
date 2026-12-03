@@ -1,0 +1,59 @@
+@font-face {
+  font-family: "DungGeunMo";
+  src: url("./DungGeunMo.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fatal Clover Symbols";
+  src: url("./ui-symbols.woff2") format("woff2");
+  unicode-range: U+25A1, U+25A3, U+25B6, U+25B8, U+25C6, U+25C8, U+2713;
+  font-display: swap;
+}
+
+/* The desktop and its shadow roots inherit these values. The wallpaper keeps its own palette. */
+:root {
+  --fc-font-ui: "DungGeunMo", "Fatal Clover Symbols", monospace;
+  --fc-surface: #051910;
+  --fc-surface-raised: #0d3021;
+  --fc-mint: #82efa9;
+  --fc-ink: #dcf5d0;
+  --fc-muted: #a4c7ad;
+  --fc-edge: #64c48a;
+  --fc-card-paper: #f6efd2;
+  --fc-card-black: #18221c;
+  --fc-card-red: #b02f3e;
+  --fc-frame: 3px double var(--fc-edge);
+  --fc-dither: repeating-conic-gradient(#75d99d12 0 25%, transparent 0 50%) 0 0 / 4px 4px;
+  --fc-space: 4px;
+  --fc-leading: 1.35;
+}
+:where(html, body, button, select, option, input, textarea, output, pre, code) {
+  font-family: var(--fc-font-ui);
+}
+.fc-frame {
+  background-color: var(--fc-surface);
+  color: var(--fc-ink);
+  border: var(--fc-frame);
+  border-radius: 0;
+}
+.fc-dither { background: var(--fc-dither), var(--fc-surface); }
+.fc-frame:focus-visible, .fc-frame :focus-visible {
+  outline: 2px solid var(--fc-mint);
+  outline-offset: 2px;
+}
+#fc-dialog {
+  max-width: min(32em, 88vw);
+  padding: calc(4 * var(--fc-space));
+  font: 16px/var(--fc-leading) var(--fc-font-ui);
+}
+#fc-dialog::backdrop { background: #020904b3; }
+#fc-dialog p { margin: 0 0 1em; overflow-wrap: anywhere; }
+#fc-dialog footer { display: flex; justify-content: flex-end; gap: calc(2 * var(--fc-space)); }
+#fc-dialog button {
+  background: var(--fc-surface-raised);
+  border: 1px solid var(--fc-edge);
+  color: var(--fc-ink);
+  padding: .35em .85em;
+  font: inherit;
+  cursor: pointer;
+}

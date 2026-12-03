@@ -8,7 +8,7 @@
   let gestureActive = false;
   const locked = () => document.pointerLockElement === canvas;
   const foreground = () => document.hasFocus() && !document.hidden;
-  const allowed = () => mode === 'Intro' || mode === 'Gameplay';
+  const allowed = () => mode === 'Intro' || mode === 'Gameplay' || mode === 'ReadingNote';
   const ready = () => mode === 'Gameplay' && foreground() && (locked() || gestureActive) && document.activeElement === canvas;
   function update() {
     const dragMode = ready() && !locked();
@@ -49,6 +49,8 @@
   if (nativeLock) canvas.requestPointerLock = () => {};
   document.addEventListener('pointerlockchange', () => {
     pending = false;
+    if (!locked() && mode === 'ReadingNote' && foreground())
+      window.clover.player?.SendMessage('RoomEscape','CloseDoorNote');
     gestureActive = false;
     if (locked()) {
       if (!allowed() || !foreground()) release();
@@ -99,7 +101,7 @@
       if(e.isTrusted){trace.trusted[0]+=e.movementX;trace.trusted[1]+=e.movementY;}
     },true);
     const out=document.createElement('output');
-    out.style.cssText='position:fixed;inset:auto 0 0;pointer-events:none;color:white;background:#121812;z-index:8;font:12px monospace';
+    out.style.cssText='position:fixed;inset:auto 0 0;pointer-events:none;color:white;background:#121812;z-index:8;font:12px var(--fc-font-ui)';
     document.body.append(out);
     setInterval(()=>{out.textContent='INPUT-QA '+JSON.stringify({
       state:window.roomInput.state,input:window.roomInput.inputMode(),lock:locked(),focus:document.activeElement?.tagName,

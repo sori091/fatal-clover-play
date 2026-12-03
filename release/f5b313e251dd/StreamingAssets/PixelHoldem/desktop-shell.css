@@ -1,0 +1,32 @@
+/* Desktop chrome only. App windows and their shadow roots own their layouts. */
+#wallpaper { pointer-events:none; display:block; }
+#desktop-icons {
+  inset:8px auto 4px 8px;
+  display:flex;
+  flex-flow:column wrap;
+  justify-content:flex-start;
+  align-content:flex-start;
+  gap:clamp(2px,1.2vh,9px) 3px;
+}
+#desktop-icons .desktop-icon {
+  display:grid; justify-items:center; align-content:center;
+  width:clamp(60px,8vw,84px); min-height:0;
+  gap:2px; padding:3px 2px; line-height:1.05;
+  font:clamp(12px,1.8vh,16px)/1.05 var(--fc-font-ui);
+  color:white; text-shadow:1px 1px #132b40,-1px 0 #263c48;
+}
+#desktop-icons .desktop-icon .app-icon {display:block;width:clamp(23px,5.8vh,40px);height:auto;margin:0}
+.desktop-icon:is(:hover,:focus-visible){outline:1px dotted white;outline-offset:-2px}
+#taskbar {background:#c0c0c0;border-color:#f4f4f4;gap:4px;box-shadow:inset 0 -1px #777}
+#taskbar button {background-color:#c0c0c0;border:2px solid;border-color:#fff #414141 #414141 #fff;color:#151515}
+#start-button {display:flex;align-items:center;gap:5px;padding:2px 7px;flex-shrink:0;line-height:1}
+#start-button:active,#start-button[aria-expanded=true],#taskbar .task.active {border-color:#414141 #fff #fff #414141;background-color:#d4d4d4}
+.start-mark {width:20px;height:18px;display:block;flex:none}
+#tasks {min-width:0;gap:3px;overflow-x:auto;scrollbar-width:none}
+#tasks::-webkit-scrollbar {display:none}
+#taskbar .task {flex:0 1 148px;min-width:28px;text-overflow:ellipsis;padding-inline:3px}
+#taskbar .system-tray {background:#c0c0c0;flex-shrink:0;gap:5px;padding:0 4px}
+#taskbar .tray-settings {display:grid;place-items:center;width:25px;height:23px;padding:1px;border:0}
+#taskbar .tray-settings .app-icon {width:19px;height:19px}
+#start-menu {max-height:calc(100dvh - 40px);overflow:auto;background:#c0c0c0;max-width:calc(100% - 6px)}
+@media(max-height:360px){#desktop-icons .desktop-icon {padding:1px}#desktop-icons{gap:1px}}

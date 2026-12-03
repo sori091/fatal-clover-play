@@ -1,0 +1,652 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PIXEL HOLD’EM — Desktop Edition</title><link rel="stylesheet" href="ui-theme.css"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font:12px var(--fc-font-ui);color:#202820;background:#4c929a}button,select,input{font:inherit}button{cursor:pointer;color:inherit;background:#d4d0c8;border:2px solid;border-color:#fff #646b64 #646b64 #fff;border-radius:0}button:active{border-color:#646b64 #fff #fff #646b64}button:focus-visible{outline:2px dotted #194365;outline-offset:-5px}button:disabled{color:#8b8e83;cursor:default}#wallpaper{position:fixed;inset:0;width:100%;height:calc(100% - 38px);image-rendering:pixelated}#desktop{position:relative;height:calc(100dvh - 38px)}#desktop-icons{position:absolute;top:25px;left:17px;display:flex;flex-direction:column;gap:22px;z-index:2}.desktop-icon{width:86px;background:transparent;border:1px solid transparent;color:#fff;text-shadow:1px 1px #163e37;padding:6px 0;line-height:1.7}.desktop-icon:hover,.desktop-icon:focus{border:1px dotted #e7efdb;background:#1a496c50}.desktop-icon .app-icon{display:block;width:36px;height:36px;margin:0 auto 7px}.desktop-icon small{display:block;font:10.8px var(--fc-font-ui);opacity:.8}.app-icon{width:24px;height:24px;vertical-align:middle;shape-rendering:crispEdges}.desktop-wordmark{position:absolute;top:12%;right:6%;color:#eff5d9;opacity:.8;text-align:right;text-shadow:2px 2px #22504444}.desktop-wordmark>div{font:9px var(--fc-font-ui);letter-spacing:4px}.desktop-wordmark b{font:48px/.92 var(--fc-font-ui);display:block;letter-spacing:-2px;margin-top:18px}.desktop-wordmark b span{font-size:70px;display:inline-block;margin-left:6px;font-style:italic;color:#f8df92}.desktop-wordmark p{font-size:11px;letter-spacing:2px}.desktop-tip{position:absolute;bottom:25px;right:25px;background:#1b403950;border:1px solid #c6dab04d;color:#e4edd3;padding:13px 18px;font:12px var(--fc-font-ui);line-height:1.8}.desktop-tip>span{color:#e5cf89}.desktop-tip small{font:10px var(--fc-font-ui);opacity:.8}.window{position:absolute;padding:4px;background:#d4d0c8;border:2px solid;border-color:#f8f7ec #3a453d #3a453d #f8f7ec;box-shadow:4px 5px #18393145;min-width:280px;display:flex;flex-direction:column}.window[hidden]{display:none}.window.game{width:min(960px,calc(100vw - 155px));height:min(775px,calc(100dvh - 100px));left:130px;top:26px}.window.aux{width:460px;max-height:calc(100dvh - 105px)}.window-title{height:28px;min-height:28px;background:linear-gradient(90deg,#153b6e,#40828b);display:flex;align-items:center;gap:6px;color:#fff;padding:3px 4px 3px 7px;font-weight:bold;touch-action:none;cursor:move}.window-title .app-icon{width:18px;height:18px}.window-title>span{flex:1}.window-title button{width:22px;height:21px;padding:0;line-height:16px;color:#202820;font-weight:bold;font-size:15px}.window-menu{display:flex;gap:21px;height:27px;min-height:27px;align-items:center;padding:0 9px;color:#626959;border-bottom:1px solid #969d8f;font-size:10px}.window-content{overflow:auto;padding:17px;min-height:0;flex:1}.game>.window-content{padding:0;overflow:hidden;position:relative}.window-status{border:1px solid;border-color:#9ba291 #fff #fff #9ba291;margin-top:4px;padding:4px 7px;font-size:10px;color:#5d6855;min-height:23px;display:flex;justify-content:space-between;gap:8px}.window h1{font-size:21px;letter-spacing:-1px;margin:0 0 8px}.intro{font-size:14.3px;color:#6e7666;line-height:1.85;margin:0 0 16px}.app-summary{background:#e7e8db;border:1px solid #a1ab94;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;margin-bottom:14px;color:#536047;font-size:11px}.app-summary strong{font: bold 19.2px var(--fc-font-ui);color:#315b40}.notice-box{font-size:14.3px;background:#f0e7be;border:1px solid #b4ab80;padding:11px;line-height:1.8;margin-bottom:14px}.notice-box.open{background:#dce9c9;border-color:#91a773}.item-row{display:flex;align-items:center;gap:12px;background:#e8e7dc;border:1px solid #a5ac99;margin-top:10px;padding:13px}.item-symbol{font:26px var(--fc-font-ui);width:32px;flex-shrink:0;text-align:center;color:#315b51}.item-info{flex:1;min-width:0}.item-info b{font-size:15.6px}.item-info p{font-size:13px;color:#69745e;line-height:1.75;margin:6px 0}.item-info small{font-size:13px;color:#80876f}.item-buttons{display:flex;flex-direction:column;gap:7px}.item-buttons button{padding:7px 9px;min-width:81px;font-size:13.8px}.item-buttons .use{background:#bfd0a9}.next-match{width:100%;padding:11px;margin-top:15px;font-weight:bold;background:#c0d1ad}.small-text{font-size:13px;line-height:1.8;color:#6b745f}.setting-row{padding:16px 0;border-bottom:1px solid #adb3a0;display:flex;justify-content:space-between;align-items:center;gap:12px}.setting-row b{font-size:15.6px}.setting-row p{font-size:13px;color:#757f69;margin:5px 0 0}.setting-row button,.setting-row select{padding:6px 10px}.setting-row select{background:#f4f3e8;border:2px inset #eee;color:#25382d}.danger{color:#8b453e}.help-nav{display:flex;gap:5px;flex-wrap:wrap;margin:14px 0}.help-nav button{padding:6px 10px}.help-nav button.selected{background:#b8c8a6;border-color:#66715b #fff #fff #66715b}.help-text h2{font-size:18.2px;color:#214b3b;margin-top:20px}.help-text p,.help-text li{font-size:14.3px;line-height:1.95;color:#535f49}.help-text ul,.help-text ol{padding-left:20px}.help-text table{border-collapse:collapse;width:100%;font-size:13px}.help-text td,.help-text th{border:1px solid #afb79f;padding:7px;text-align:left}.help-text th{background:#bcc9ad}#game-host{height:100%;display:block}.paused-overlay{position:absolute;inset:0;z-index:10;background:#04150ee0;display:grid;place-items:center;text-align:center;color:#c5f6bc;font-size:16px}.paused-overlay button{display:block;margin:16px auto;padding:10px 25px;background:#bdd0ac}.game-launcher{display:grid;place-items:center;height:100%;text-align:center;background:#082315;color:#b7e9a6}.game-launcher button{padding:10px 22px;margin-top:14px}.game-launcher small{display:block;margin-top:10px;opacity:.7}#taskbar{position:fixed;bottom:0;width:100%;height:38px;border-top:2px solid #fff;background:#d4d0c8;display:flex;align-items:center;gap:7px;padding:3px;z-index:10000}#start-button{height:29px;font-weight:bold;font-size:15.6px;padding:0 12px 0 7px}.os-flag{font-size:22px;vertical-align:middle;color:#357d6b;margin-right:5px}.divider{height:25px;border-left:1px solid #858c7d;border-right:1px solid #fff}#tasks{display:flex;gap:5px;flex:1;overflow:hidden}.task{height:28px;min-width:130px;max-width:170px;padding:2px 10px;text-align:left;font-size:12px;white-space:nowrap;overflow:hidden}.task .app-icon{width:19px;height:19px;margin-right:6px}.task.active{background:#e9e8dd;border-color:#7e8874 #fff #fff #7e8874}.system-tray{border:2px inset #eae9df;height:28px;display:flex;align-items:center;gap:14px;padding:0 10px;font:13.2px var(--fc-font-ui)}#save-indicator{color:#3e7756}#start-menu{position:fixed;bottom:37px;left:3px;z-index:10001;padding:3px;display:flex;border:2px outset #fff;background:#d4d0c8;box-shadow:3px 3px #173a3255}#start-menu[hidden]{display:none}.start-brand{writing-mode:vertical-rl;transform:rotate(180deg);background:#284f62;color:#cee1d1;font:24px var(--fc-font-ui);padding:12px 9px}#start-apps{width:210px}#start-apps button{display:flex;align-items:center;gap:12px;width:100%;padding:11px;border:0;background:none;text-align:left}#start-apps button:hover{background:#1d4770;color:white}#notification{display:none;position:fixed;bottom:55px;left:50%;transform:translateX(-50%);background:#f7edc3;border:2px outset #fff7dc;box-shadow:3px 3px #14362644;padding:12px 22px;z-index:12000;font-size:12px;max-width:90vw}.desktop-night #wallpaper{filter:brightness(.5) saturate(.8)}body.reduce-motion *,body.reduce-motion *::before{animation:none!important;transition:none!important}.dialog-backdrop{position:fixed;inset:0;z-index:20000;background:#06180d88;display:grid;place-items:center}.dialog-box{width:min(440px,92vw);background:#d4d0c8;border:2px outset #fff;padding:4px;box-shadow:4px 4px #0005}.dialog-copy{padding:22px 18px;font-size:15.6px;line-height:1.9}.dialog-actions{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 16px}.dialog-actions button{padding:7px 18px}.revolver-card{display:flex;justify-content:center;gap:25px;align-items:center;margin:18px;font:22px var(--fc-font-ui)}.preview-card{padding:17px 20px;background:var(--fc-card-paper);border:2px solid #fff;color:var(--fc-card-black);font-size:26px}.preview-card.red{color:var(--fc-card-red)}@media(max-width:850px){.window.game{left:95px;width:calc(100vw - 110px);top:18px;height:calc(100dvh - 83px)}.desktop-wordmark{display:none}#desktop-icons{left:7px;gap:17px}.desktop-icon{width:76px;font-size:13.2px}.desktop-icon small{font-size:9.6px}.task{min-width:75px}.window.aux{width:min(450px,calc(100vw - 24px));left:12px!important;top:35px!important;max-height:calc(100dvh - 95px)}}@media(max-width:560px){#desktop-icons{top:14px;left:7px;right:7px;flex-direction:row;justify-content:space-around;gap:0}.desktop-icon{width:65px}.desktop-icon .app-icon{width:30px;height:30px;margin-bottom:3px}.desktop-icon small{display:none}.window.game{top:100px;left:5px;width:calc(100vw - 10px);height:calc(100dvh - 146px)}.window.aux{top:103px!important;max-height:calc(100dvh - 150px)}.window-content{padding:12px}.task{min-width:36px;padding:2px 5px;font-size:0}.task .app-icon{margin:0}.system-tray{padding:0 6px;gap:6px}.desktop-tip{display:none}.item-row{padding:10px;gap:8px}.window-title{font-size:13.2px}}
+#windows .window[data-max="1"]{left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;box-shadow:none}
+.window[data-max="1"]>.window-title{cursor:default}
+.window[data-app="tutorial"]:not([data-max]){width:min(680px,calc(100vw - 40px));height:min(760px,calc(100dvh - 150px))}
+.window[data-app="tutorial"] .window-content{padding:20px;scrollbar-gutter:stable;overscroll-behavior:contain}
+.tutorial-shell{max-width:1000px;margin:0 auto}
+.tutorial-shell h1{font-size:25px}
+.tutorial-shell>.intro{font-size:15.6px;line-height:1.8;margin-bottom:14px}
+.tutorial-shell .help-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:sticky;top:-20px;z-index:2;background:#d4d0c8;padding:12px 0;margin:0 0 18px;border-bottom:1px solid #a6ae9b}
+.tutorial-shell .help-nav button{padding:9px 8px;text-align:left;min-height:35px;font-size:15px}
+.tutorial-shell .help-text{font-size:18.2px;line-height:1.9;overflow-wrap:anywhere;color:#344b37}
+.tutorial-shell .help-text h2{font-size:23.4px;line-height:1.5;margin:28px 0 10px;color:#204a36;border-left:3px solid #6f8c58;padding-left:10px}
+.tutorial-shell .help-text h2:first-child{margin-top:10px}
+.tutorial-shell .help-text p,.tutorial-shell .help-text li{font-size:18.2px;line-height:1.95;color:#3c4f37}
+.tutorial-shell .help-text li{margin:8px 0}
+.tutorial-shell .help-text b{color:#234a2e}
+.tutorial-shell .help-text .help-lead{font-size:19.5px;background:#bdcbae;padding:15px 17px;border:1px solid #9eac8d;color:#2d4930}
+.tutorial-shell .help-text table{width:100%;table-layout:fixed;font-size:16.9px;margin:17px 0;border-collapse:collapse}
+.tutorial-shell .help-text th,.tutorial-shell .help-text td{font-size:16.9px;line-height:1.8;padding:10px;vertical-align:top;border-color:#a4af96}
+.tutorial-shell .help-text th{background:#bdcbae;color:#24442e}
+.tutorial-shell .help-text td{background:#e2e5d5}
+.help-example,.help-callout,.help-formula{border:1px solid #a8b392;margin:18px 0;padding:14px 17px;background:#e7e8d8;font-size:14px;line-height:1.9}
+.help-example{border-left:4px solid #83985a}.help-example p{margin:5px 0 0}
+.help-callout{background:#eee5bf;border-color:#b7ab79;color:#584e2b}
+.help-formula{font-family:var(--fc-font-ui);background:#d8e1cb;color:#284a34}
+.help-launch{padding:10px 17px;margin:13px 0;background:#b8cba3;font-size:13px}
+.help-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px;padding:18px 0 4px;border-top:1px solid #a6ae9b;color:#607152}
+.help-pagination button{padding:9px 16px;font-size:15px}
+.help-text details{border:1px solid #aab49b;background:#e2e5d5;margin:10px 0;padding:12px 15px}
+.help-text summary{font-size:18.2px;font-weight:bold;color:#30503a;cursor:pointer;line-height:1.7}
+.help-text details p{margin:12px 0 0}
+@media(max-width:560px){.window[data-app="tutorial"] .window-content{padding:12px}.tutorial-shell .help-nav{top:-12px;grid-template-columns:1fr 1fr;padding:8px 0;gap:4px}.tutorial-shell .help-nav button{font-size:13.8px;padding:7px}.tutorial-shell .help-text table{font-size:15.6px}.tutorial-shell .help-text th,.tutorial-shell .help-text td{font-size:15.6px;padding:7px}.tutorial-shell h1{font-size:21px}.tutorial-shell .help-text h2{font-size:22.1px}.help-example,.help-callout,.help-formula{padding:12px}.help-pagination button{padding:8px 12px}}
+#windows .window[data-app="tutorial"]:not([data-max]){width:min(1060px,calc(100vw - 145px));height:min(820px,calc(100dvh - 95px));left:120px!important;top:22px!important}
+#windows .window[data-app="tutorial"] .window-content{padding:0;overflow:hidden;background:#06150e;position:relative;scrollbar-gutter:auto}
+#tutorial-host{width:100%;height:100%;display:block;min-width:0;min-height:0}
+@media(max-width:850px){#windows .window[data-app="tutorial"]:not([data-max]){left:92px!important;top:18px!important;width:calc(100vw - 105px);height:calc(100dvh - 83px)}}
+@media(max-width:560px){#windows .window[data-app="tutorial"]:not([data-max]){left:5px!important;top:100px!important;width:calc(100vw - 10px);height:calc(100dvh - 146px);max-height:none}}
+
+@media(max-width:560px){#windows .window.aux:not([data-max]){max-height:calc(100dvh - 150px)!important}}
+
+.progression-info{background:#e0e5d4;border:1px solid #a9b59a;padding:12px;margin:14px 0;font-size:14.3px;line-height:1.8}.progression-info>p{margin:6px 0;color:#5d7052}.progression-info summary{cursor:pointer;color:#365e3b}.progression-info table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}.progression-info th,.progression-info td{border:1px solid #b1bba2;padding:5px;text-align:left}.progression-info th{background:#bccbab}.progression-info details>p{font-size:13px;color:#617357;line-height:1.8}
+
+
+.desktop-icon,.window-title{font-size:14.4px}
+.desktop-icon{line-height:1.45;overflow-wrap:anywhere}
+.window-title>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item-info p,.setting-row p,.item-info small,.small-text{color:#485540}
+.item-info,.setting-row>div,.notice-box,.dialog-copy{min-width:0;overflow-wrap:anywhere}
+.window.aux .window-content button{font-size:1.1em;min-height:27px}
+.window.aux .item-buttons button{font-size:14px}
+.setting-row,.lesson-footer{flex-wrap:wrap}
+.task{text-overflow:ellipsis}
+
+
+#app-loading {
+ position:fixed; inset:0; margin:auto; width:min(280px,88vw); height:fit-content;
+ padding:24px 16px 18px; overflow:hidden; text-align:center;
+ border:4px double var(--fc-mint); color:var(--fc-mint); background-color:var(--fc-surface);
+ box-shadow:inset 0 0 0 2px #102c1e, 3px 4px #01110970;
+}
+#app-loading::backdrop {background:transparent}
+#app-loading::before {
+ content:""; position:absolute; inset:3px; pointer-events:none;
+ background:repeating-linear-gradient(0deg,transparent 0 3px,#0e462526 3px 4px),var(--fc-dither);
+ opacity:.48; animation:app-raster .64s steps(1,end) infinite;
+}
+#app-loading strong,#app-loading .dots {display:block;position:relative}
+#app-loading strong {font:28px/1.15 var(--fc-font-ui);text-shadow:1px 2px #2e6744}
+#app-loading .dots {margin:6px auto 0;width:7ch;text-align:left;white-space:pre;font:18px/1 var(--fc-font-ui)}
+@keyframes app-raster {
+ 35% {background-position:0 1px,1px 2px;opacity:.60}
+ 75% {background-position:0 0,2px 0;opacity:.42}
+}
+@media(prefers-reduced-motion:reduce){#app-loading::before{animation:none}}
+@media(max-height:460px){
+.window:is([data-app="game"],[data-app="tutorial"])>.window-menu,
+.window:is([data-app="game"],[data-app="tutorial"])>.window-status{display:none}
+}
+</style><link rel="stylesheet" href="desktop-shell.css"><link rel="stylesheet" href="shop.css"><link rel="preload" as="style" href="table-view.css"></head><body><svg id="wallpaper" aria-hidden="true" viewBox="68 1 562 420" preserveAspectRatio="xMidYMid slice"><image href="meadow.jpg" width="631" height="465"/></svg><main id="desktop"><nav id="desktop-icons" aria-label="바탕화면 앱"></nav><div id="windows"></div></main><div id="start-menu" hidden><div class="start-brand">PIXEL <b>98</b></div><nav id="start-apps"></nav></div><footer id="taskbar"><button id="start-button" aria-controls="start-menu" aria-expanded="false"><svg class="start-mark" viewBox="0 0 20 18" aria-hidden="true" shape-rendering="crispEdges"><path fill="#253530" d="M3 3h6V1h9v13h-7v3H2z"/><path fill="#dd6344" d="M5 4h5v5H4z"/><path fill="#70a74c" d="M11 3h5v5h-5z"/><path fill="#4b83ba" d="M4 10h5v4H3z"/><path fill="#f1c84e" d="M10 9h6v4h-6z"/></svg>Start</button><span class="divider"></span><div id="tasks"></div><div class="system-tray"><span id="save-indicator">▣</span><span id="clock"></span><button class="tray-settings" type="button" aria-label="설정 열기"></button></div></footer><div id="notification" role="status"></div><script>'use strict';
+const R='23456789TJQKA', S='♠♥♦♣',rankNames=['하이 카드','원 페어','투 페어','트리플','스트레이트','플러시','풀하우스','포카드','스트레이트 플러시'];
+function cmp(a,b){for(let i=0;i<Math.max(a.length,b.length);i++)if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0);return 0}function five(cs){let vals=cs.map(c=>R.indexOf(c[0])+2).sort((a,b)=>b-a),cnt={};vals.forEach(x=>cnt[x]=(cnt[x]||0)+1);let groups=Object.keys(cnt).map(Number).sort((a,b)=>cnt[b]-cnt[a]||b-a),flush=cs.every(c=>c[1]===cs[0][1]),u=[...new Set(vals)];if(u.includes(14))u.push(1);let straight=0;for(let i=0;i<=u.length-5;i++)if(u[i]-u[i+4]===4){straight=u[i];break}if(flush&&straight)return[8,straight];if(cnt[groups[0]]===4)return[7,groups[0],groups[1]];if(cnt[groups[0]]===3&&cnt[groups[1]]===2)return[6,groups[0],groups[1]];if(flush)return[5,...vals];if(straight)return[4,straight];if(cnt[groups[0]]===3)return[3,groups[0],...groups.slice(1)];if(cnt[groups[0]]===2&&cnt[groups[1]]===2)return[2,Math.max(groups[0],groups[1]),Math.min(groups[0],groups[1]),groups[2]];if(cnt[groups[0]]===2)return[1,groups[0],...groups.slice(1)];return[0,...vals]}function evalHand(cs){if(cs.length<5)return null;let best=null;for(let a=0;a<cs.length-4;a++)for(let b=a+1;b<cs.length-3;b++)for(let c=b+1;c<cs.length-2;c++)for(let d=c+1;d<cs.length-1;d++)for(let e=d+1;e<cs.length;e++){let s=five([cs[a],cs[b],cs[c],cs[d],cs[e]]);if(!best||cmp(s,best)>0)best=s}return best}
+if(typeof module!=='undefined')module.exports={cmp,five,evalHand};
+</script><script>'use strict';
+// Browser port of PixelHoldem (2).exe's Game/Balance rules. Poker ranking is
+// copied unchanged from the user's pixel_holdem_updated.html (see original/).
+class HoldemGame {
+ static ROOM_KEY=Object.freeze({id:'room_key',price:50000});
+ static RULES=Object.freeze({itemPrices:Object.freeze([200,180,450,300]),upgradeBase:Object.freeze({0:350,1:650,3:450}),upgradeGrowth:1.65,maxSkillLevel:6,inventoryCap:5,jokersPerMatch:1,passiveBase:.03,passiveStep:.02,passiveCap:.15,streakStep:.1,streakCap:2});
+ static difficultyForBand(band){band=Math.max(0,Math.floor(band));const small=[10,25,50,100,200,400][Math.min(band,5)]*(band>5?Math.pow(2,Math.min(20,band-5)):1),smallBlind=Math.min(500000,small),bigBlind=smallBlind*2,skill=band>=5?'joker':band>=3?'focus':band>=1?'revolver':null,skillName={revolver:'행운의 리볼버',focus:'집중과 선택',joker:'조커 카드'}[skill]||'없음';return {band,tier:['초급','중급','상급'][Math.min(2,Math.floor(band/2))],label:['초급','초급 · 스킬 대결','중급','중급 · 스킬 대결','상급','상급 · 스킬 대결'][Math.min(band,5)]+(band>5?' +'+(band-5):''),smallBlind,bigBlind,scale:bigBlind/20,stack:bigBlind*75,skill,skillName,skillLimit:band>=5?Math.min(3,1+Math.floor((band-5)/2)):band>=3?(band>=4?2:1):band>=1?(band>=2?2:1):0,samples:band?Math.min(192,[0,24,48,72,108,144][Math.min(band,5)]+Math.max(0,band-5)*12):0,aggression:Math.min(.82,[.12,.24,.35,.46,.57,.68][Math.min(band,5)]+Math.max(0,band-5)*.03),bluff:Math.min(.24,.05+band*.025)}}
+ static difficultyForWins(wins){return this.difficultyForBand(Math.floor(Math.max(0,wins)/10))}
+ constructor(saved=null,random=Math.random,autoDeal=true){this.random=random;this.s=saved?structuredClone(saved):{schema:1,phase:'betting',match:1,round:1,dealer:0,turn:0,street:0,current:0,chips:[1500,1500],paid:[0,0],streetPaid:[0,0],acted:[false,false],freeBoost:0,aiName:'',player:[],ai:[],board:[],deck:[],discard:[],peeked:[],inventory:[0,0,0,0],levels:[0,0,0,0],economyVersion:2,itemUsed:[false,false,false,false],jokerUses:0,jokerActiveUsed:false,passiveJoker:false,bullets:6,loaded:0,revolverUses:0,pending:null,focusRemaining:0,focusUsed:false,matchWins:[0,0],roundResults:[],played:0,wins:0,streak:0,bestStreak:0,lastBonus:0,lastPayout:0,notice:'',result:'',jokerChange:'',aiRevealed:false,doorNoteDelivered:false,doorWatchSeen:false};this.s.roomEscape??=0;delete this.s.skillPoints;this.s.economyVersion=2;this.s.itemUsed??=[false,false,false,false];this.s.jokerUses??=0;this.s.jokerActiveUsed??=false;this.s.passiveJoker??=this.s.player.includes('?');this.s.difficultyBand??=0;this.s.aiSkillUses??=0;this.s.aiFocusRemaining??=0;this.s.aiFocusUsed??=false;this.s.aiJokerThisRound??=false;this.s.aiSkillEvent??=null;this.s.aiSkillSerial??=0;this.s.aiSkillLog??=[];this.s.aiJokerChange??='';this.s.stageGrant??=0;if(saved){
+    const s=this.s;
+    if(s.phase!=='ready' && !HoldemGame.nicknames.includes(s.aiName))s.aiName=this.aiName();
+    if(['betting','showdown'].includes(s.phase) && s.roundStartChips===undefined)
+      s.roundStartChips=s.itemUsed[1]?null:s.chips[0]+s.paid[0];
+    if(s.phase==='roundOver' && Math.max(...s.matchWins)>=3)this.completeMatch();
+    this.endIfBankrupt();
+  }else if(autoDeal)this.deal();else this.s.phase='ready'
+ }
+ static nicknames=['lucky','guest_','ace','clover','blackcat','unknown','rook','neon']
+   .flatMap(prefix=>['13','95','049','404','777'].flatMap(number=>
+     ['mail.net','web.net','net.com'].map(domain=>prefix+number+'@'+domain)));
+ aiName(){
+   const choices=HoldemGame.nicknames.filter(name=>name!==this.s.aiName);
+   return choices[Math.floor(this.random()*choices.length)];
+ }
+ require(ok,message){if(!ok)throw Error(message)}
+ get difficulty(){return HoldemGame.difficultyForBand(this.s.difficultyBand)}
+ get nextDifficulty(){return HoldemGame.difficultyForWins(this.s.wins)}
+ get rank(){return this.nextDifficulty.tier}
+ get smallBlind(){return this.difficulty.smallBlind}
+ get bigBlind(){return this.difficulty.bigBlind}
+ get tableStack(){return this.difficulty.stack}
+ get aiJokerCount(){return this.s.ai.filter(c=>c==='?').length}
+ prepareMatch(){if(this.endIfBankrupt())return;const s=this.s,old=this.difficulty,next=this.nextDifficulty;s.stageGrant=0;if(next.band!==old.band){s.stageGrant=Math.max(0,next.stack-old.stack);s.chips[0]+=s.stageGrant;s.difficultyBand=next.band}s.chips[1]=this.tableStack;s.aiSkillUses=0;s.aiFocusRemaining=0;s.aiFocusUsed=false;s.aiJokerThisRound=false;s.aiSkillEvent=null;s.aiSkillLog=[]}
+ get pot(){return this.s.paid[0]+this.s.paid[1]+this.s.freeBoost}
+ get levelCap(){return HoldemGame.RULES.maxSkillLevel}
+ level(i){return Math.min(this.levelCap,this.s.levels[i])}
+ itemPrice(i){return HoldemGame.RULES.itemPrices[i]*this.difficulty.scale}
+ upgradePrice(i){return Math.ceil(HoldemGame.RULES.upgradeBase[i]*this.difficulty.scale*Math.pow(HoldemGame.RULES.upgradeGrowth,this.s.levels[i])/50)*50}
+ get magazine(){return 2+Math.floor((this.level(0)+1)/2)}
+ get revolverLimit(){return 3+Math.floor(this.level(0)/2)}
+ get jokerChance(){return Math.min(HoldemGame.RULES.passiveCap,HoldemGame.RULES.passiveBase+this.level(1)*HoldemGame.RULES.passiveStep)}
+ get jokerCount(){return this.s.player.filter(c=>c==='?').length}
+ get focusTurns(){return 2+this.level(3)}
+ get focusFactor(){return 2+.25*this.level(3)}
+ get factor(){return this.s.focusRemaining>0?this.focusFactor:1.5}
+ get minRaise(){return this.minRaiseFor(0)}
+ minRaiseFor(i){if(i===1&&this.difficulty.band===0)return Math.max(this.bigBlind,this.s.current+this.bigBlind);const factor=i===0?this.factor:this.s.aiFocusRemaining>0?(this.difficulty.band>=4?2.25:2):1.5;return Math.max(this.s.current+1,Math.ceil(Math.max(this.bigBlind,this.s.current)*factor))}
+ get profitFactor(){return Math.min(HoldemGame.RULES.streakCap,Math.round((1+HoldemGame.RULES.streakStep*this.s.streak)*10)/10)}
+ get shopOpen(){return this.s.phase==='shopping'}
+ endIfBankrupt(lostLastChips=true){const s=this.s;if(s.phase==='bankrupt')return true;if(['betting','showdown'].includes(s.phase)||s.chips[0]>0)return false;s.phase='bankrupt';s.bankruptcyEnding=lostLastChips;s.pending=null;s.focusRemaining=0;s.aiFocusRemaining=0;s.streak=0;s.stageGrant=0;s.notice='파산 · 게임 종료';s.result+=(s.result?' · ':'')+'보유 칩을 모두 잃었습니다. 자본 지원 없이 게임이 종료됩니다.';return true}
+ need(i){return Math.max(0,this.s.current-this.s.streetPaid[i])}
+ active(player=true){this.require(this.s.phase==='betting','배팅 중에만 사용할 수 있습니다.');this.require(!player||this.s.turn===0,'플레이어 차례에 사용해 주세요.');this.require(!this.s.pending,'리볼버 카드 교체를 먼저 완료해 주세요.')}
+ shopping(){this.require(this.shopOpen,'대결 종료 후에만 가능합니다.')}
+ draw(lucky=false,side=0){const s=this.s;this.require(s.deck.length>0,'남은 카드가 없습니다.');let i=Math.floor(this.random()*s.deck.length);if(lucky&&(side===0?s.focusRemaining:s.aiFocusRemaining)>0&&this.random()<.5){const j=Math.floor(this.random()*s.deck.length);if(this.strength(s.deck[j],side)>this.strength(s.deck[i],side))i=j}return s.deck.splice(i,1)[0]}
+ drawBoard(){const p=this.s.focusRemaining>0,a=this.s.aiFocusRemaining>0;return this.draw(p!==a,a?1:0)}
+ strength(c,side=0){const cards=[...(side===0?this.s.player:this.s.ai).filter(c=>c!=='?'),...this.s.board,c];if(cards.length>=5)return this.score(evalHand(cards));const counts={};for(const v of cards)counts[v[0]]=(counts[v[0]]||0)+1;return Object.values(counts).reduce((n,v)=>n+v*v*1000,0)+R.indexOf(c[0])}
+ score(v){return v.reduce((n,x)=>n*15+x,0)*15**Math.max(0,6-v.length)}
+ pay(i,n){const s=this.s,x=Math.min(s.chips[i],Math.max(0,n));s.chips[i]-=x;s.paid[i]+=x;s.streetPaid[i]+=x;return x}
+ deal(){if(this.endIfBankrupt())return;this.tableEvents?.push({kind:'deal'});const s=this.s;if(s.phase==='ready')this.prepareMatch();if(s.chips[1]<=0)s.chips[1]=this.tableStack;if(!HoldemGame.nicknames.includes(s.aiName))s.aiName=this.aiName();s.roundStartChips=s.chips[0];s.lastChipDelta=null;s.deck=[...R].flatMap(r=>[...S].map(s=>r+s));Object.assign(s,{player:[],ai:[],board:[],discard:[],paid:[0,0],streetPaid:[0,0],acted:[false,false],peeked:[],freeBoost:0,itemUsed:[false,false,false,false],jokerActiveUsed:false,passiveJoker:false,focusUsed:false,aiFocusRemaining:0,aiFocusUsed:false,aiJokerThisRound:false,aiSkillEvent:null,aiJokerChange:'',aiRevealed:false,pending:null,jokerChange:'',result:'',lastBonus:0,lastPayout:0,lastWin:null,street:0,current:0,phase:'betting'});s.dealer=1-s.dealer;s.turn=s.dealer;for(let n=0;n<2;n++){s.player.push(this.draw(true));s.ai.push(this.draw())}if(this.random()<this.jokerChance){s.deck.push(s.player[1]);s.player[1]='?';s.passiveJoker=true}s.loaded=Math.min(this.magazine,s.bullets);this.pay(s.dealer,this.smallBlind);this.pay(1-s.dealer,this.bigBlind);s.current=Math.max(...s.streetPaid);s.notice='블라인드 '+this.smallBlind+' / '+this.bigBlind+' · '+this.difficulty.label;this.forcedRunout()}
+ next(){this.require(!this.endIfBankrupt(),'파산하여 게임이 종료되었습니다.');const s=this.s;this.require(['roundOver','shopping'].includes(s.phase),'현재 라운드를 마쳐 주세요.');if(this.shopOpen){this.prepareMatch();s.match++;s.round=1;s.matchWins=[0,0];s.roundResults=[];s.revolverUses=0;s.jokerUses=0;s.bullets=Math.max(s.bullets,this.revolverLimit);s.focusRemaining=0;s.aiName=this.aiName()}else s.round++;this.deal()}
+ buyRoomKey(){
+   this.shopping();
+   this.require(!this.s.roomEscape,'이미 배송된 열쇠입니다.');
+   this.require(this.s.chips[0]>=HoldemGame.ROOM_KEY.price,'칩이 부족합니다.');
+   this.s.chips[0]-=HoldemGame.ROOM_KEY.price;
+   this.s.roomEscape=1;
+   // Spending the exact price buys the way out even when poker itself has ended.
+   this.endIfBankrupt(false);
+ }
+ buy(i){this.shopping();this.require(Number.isInteger(i)&&i>=0&&i<4,'아이템이 잘못되었습니다.');this.require(this.s.inventory[i]<HoldemGame.RULES.inventoryCap,'종류별로 최대 5개까지 구매할 수 있습니다.');const price=this.itemPrice(i);this.require(this.s.chips[0]>=price,'칩이 부족합니다.');this.s.chips[0]-=price;this.s.inventory[i]++;this.endIfBankrupt()}
+ upgrade(i){this.shopping();this.require([0,1,3].includes(i),'강화할 수 없는 스킬입니다.');this.require(this.s.levels[i]<this.levelCap,'최대 강화 단계입니다.');const price=this.upgradePrice(i);this.require(this.s.chips[0]>=price,'강화할 칩이 부족합니다.');this.s.chips[0]-=price;this.s.levels[i]++;this.endIfBankrupt()}
+ useJoker(){this.active();const s=this.s;this.require(s.focusRemaining===0,'집중 중에는 다른 스킬을 사용할 수 없습니다.');this.require(s.jokerUses<HoldemGame.RULES.jokersPerMatch,'조커 액티브는 한 판에 한 번 사용할 수 있습니다.');this.require(this.jokerCount<2,'조커는 최대 두 장까지 보유할 수 있습니다.');s.player.push('?');s.jokerUses++;s.jokerActiveUsed=true;s.notice='조커 액티브 · 손패에 조커 1장 추가 · 현재 '+this.jokerCount+'장'}
+
+ focus(){this.active();const s=this.s;this.require(!s.focusUsed&&s.focusRemaining===0,'이번 라운드에 이미 사용했습니다.');s.focusRemaining=this.focusTurns;s.focusUsed=true;s.notice=`집중과 선택 · ${this.factor}배 레이즈 / ${s.focusRemaining}턴`}
+ beginRevolver(){this.active();const s=this.s;this.require(s.focusRemaining===0,'집중 중에는 다른 스킬을 사용할 수 없습니다.');this.require(s.bullets>0&&s.loaded>0,'장전된 총알이 없습니다.');this.require(s.revolverUses<this.revolverLimit,'이번 판의 사용 한도를 소진했습니다.');const player=this.random()<.5,list=player?s.player:s.ai,slot=Math.floor(this.random()*list.length);s.pending={player,slot,before:list[slot]};s.loaded--;s.bullets--;s.revolverUses++;return s.pending}
+ commitRevolver(){const s=this.s;this.require(!!s.pending,'예정된 교체가 없습니다.');const p=s.pending,list=p.player?s.player:s.ai,after=this.draw(p.player);if(p.before!=='?')s.discard.push(p.before);list[p.slot]=after;if(!p.player)s.peeked=s.peeked.filter(i=>i!==p.slot);s.pending=null;s.notice=(p.player?'내 카드':'상대 카드')+' 교체 완료';return {...p,after}}
+ useItem(i,slot=0){this.active();const s=this.s;this.require(Number.isInteger(i)&&i>=0&&i<4,'아이템이 잘못되었습니다.');this.require(s.inventory[i]>0,'보유한 아이템이 없습니다.');this.require(!s.itemUsed[i],'같은 아이템은 라운드당 한 번만 사용할 수 있습니다.');let message='';if(i===0){const n=Math.floor(s.paid[0]*3/10);this.require(n>0,'증가할 배팅 금액이 없습니다.');s.freeBoost+=n;message=`무료 배팅 부스트 +${n} · 추가 콜 부담 없음`}else if(i===1){const free=Math.floor(s.freeBoost*3/10),removed=s.paid.map(n=>Math.floor(n*3/10));this.require(free+removed[0]+removed[1]>0,'감소할 배팅 금액이 없습니다.');for(let j=0;j<2;j++){s.paid[j]-=removed[j];s.streetPaid[j]-=Math.min(s.streetPaid[j],removed[j]);s.chips[j]+=Math.floor(removed[j]*7/10)}s.freeBoost-=free;s.current=Math.max(...s.streetPaid);if(s.streetPaid[0]!==s.streetPaid[1])s.acted[1]=false;message=`양쪽 배팅 감소 · 내 환급 ${Math.floor(removed[0]*7/10)}`}else if(i===2){const c=this.draw(true);s.player.push(c);message='추가 패 '+c}else if(i===3){this.require(slot>=0&&slot<s.ai.length,'카드 위치가 잘못되었습니다.');this.require(!s.peeked.includes(slot),'이미 확인한 카드입니다.');s.peeked.push(slot);message=`상대 ${slot+1}번 카드: ${s.ai[slot]}`}else throw Error('아이템이 잘못되었습니다.');s.inventory[i]--;s.itemUsed[i]=true;s.notice=message;return message}
+ act(type,target=0,i=0){this.active(false);const s=this.s;this.require(i===s.turn,'차례가 아닙니다.');this.require(['fold','call','raise','allin'].includes(type),'행동이 잘못되었습니다.');const need=this.need(i),other=1-i,focusing=(i===0?s.focusRemaining:s.aiFocusRemaining)>0;if(focusing)this.require(['raise','allin'].includes(type),'집중 중에는 레이즈만 가능합니다.');if(type==='fold'){this.tableEvents?.push({kind:'fold',side:i});this.finish(other,false);return}const stack=s.chips[i];if(type==='call'){this.pay(i,need);s.acted[i]=true;s.notice=(i===0?'YOU':s.aiName)+(need?' CALL':' CHECK')}else{const max=s.chips[i]+s.streetPaid[i],to=type==='allin'?(s.chips[other]===0?Math.min(max,s.current):max):target,min=this.minRaiseFor(i),allinCall=type==='allin'&&s.chips[other]===0&&to===Math.min(max,s.current);this.require(to>s.streetPaid[i]&&to<=max,'배팅 금액을 확인해 주세요.');this.require(to>=min||to===max||allinCall,'최소 레이즈 금액보다 작습니다.');this.require(s.chips[other]>0||to<=s.current,'상대가 올인했습니다. 올인 콜을 선택해 주세요.');if(focusing&&to<=s.current)this.require(max<=s.current||s.chips[other]===0,'집중 중에는 레이즈가 필요합니다.');const old=s.current;this.pay(i,to-s.streetPaid[i]);if(s.streetPaid[i]>old){s.current=s.streetPaid[i];s.acted[other]=false}s.acted[i]=true;s.notice=(i===0?'YOU':s.aiName)+(type==='allin'?' ALL-IN ':' RAISE ')+to}const amount=stack-s.chips[i];
+   const kind=type==='allin'||(amount>0 && amount===stack)?'allin':type==='call'&&!amount?'check':type;
+   this.tableEvents?.push({kind,side:i,amount});
+   s.turn=other;this.forcedRunout();if(s.phase==='betting'&&s.acted.every(Boolean)&&s.streetPaid[0]===s.streetPaid[1])this.nextStreet();if(focusing){if(i===0)s.focusRemaining=Math.max(0,s.focusRemaining-1);else s.aiFocusRemaining=Math.max(0,s.aiFocusRemaining-1)}}
+ nextStreet(){const s=this.s;if(s.street===3){this.enterShowdown();return}s.street++;s.streetPaid=[0,0];s.current=0;s.acted=[false,false];s.turn=1-s.dealer;const n=s.street===1?3:1;for(let i=0;i<n;i++)s.board.push(this.drawBoard());this.tableEvents?.push({kind:'reveal',from:s.board.length-n,to:s.board.length});s.notice=['PRE-FLOP','FLOP','TURN','RIVER'][s.street]+' · 공용 카드 공개'}
+ forcedRunout(){const s=this.s;if(s.phase!=='betting'||s.chips.every(n=>n>0))return;const remaining=s.chips[0]>0?0:s.chips[1]>0?1:-1;if(remaining>=0&&this.need(remaining)>0){s.turn=remaining;return}this.refundUnmatched();const from=s.board.length;while(s.board.length<5)s.board.push(this.drawBoard());if(from<s.board.length)this.tableEvents?.push({kind:'reveal',from,to:s.board.length});s.street=3;this.enterShowdown()}
+ refundUnmatched(){const s=this.s,min=Math.min(...s.paid);for(let i=0;i<2;i++){s.chips[i]+=s.paid[i]-min;s.paid[i]=min;s.streetPaid[i]=Math.min(s.streetPaid[i],s.paid[i])}}
+ aiEquity(samples=this.difficulty.samples){const s=this.s,own=s.ai.filter(c=>c!=='?'),visible=[...own,...s.board],pool=[...R].flatMap(r=>[...S].map(u=>r+u)).filter(c=>!visible.includes(c));let wins=0;for(let k=0;k<samples;k++){const p=pool.slice(),take=()=>p.splice(Math.floor(this.random()*p.length),1)[0],board=s.board.slice();while(board.length<5)board.push(take());const hand=own.slice();for(let j=0;j<this.aiJokerCount;j++)hand.push(take());const other=Array.from({length:Math.max(2,Math.min(5,s.player.length))},take),c=cmp(evalHand([...hand,...board]),evalHand([...other,...board]));wins+=c>0?1:c===0?.5:0}return Math.min(.98,wins/Math.max(1,samples)+this.aiJokerCount*.12)}
+ useOpponentSkill(){this.active(false);const s=this.s,d=this.difficulty;this.require(s.turn===1,'상대 차례가 아닙니다.');this.require(d.skill!==null&&s.aiSkillUses<d.skillLimit,'상대 스킬 사용 한도입니다.');let text='';if(d.skill==='revolver'){const side=this.random()<.5?0:1,list=side===0?s.player:s.ai,slot=Math.floor(this.random()*list.length),before=list[slot],after=this.draw(false,side);if(before!=='?')s.discard.push(before);list[slot]=after;if(side===1)s.peeked=s.peeked.filter(i=>i!==slot);text='행운의 리볼버 · '+(side===0?'당신':'상대')+'의 '+(slot+1)+'번 손패 교체'}else if(d.skill==='focus'){this.require(!s.aiFocusUsed,'상대가 이번 라운드에 이미 집중했습니다.');this.require(s.chips[0]>0&&s.chips[1]+s.streetPaid[1]>s.current,'집중할 수 없는 상태입니다.');s.aiFocusUsed=true;s.aiFocusRemaining=d.band>=4?3:2;text='집중과 선택 · '+(d.band>=4?2.25:2)+'배 레이즈 / '+s.aiFocusRemaining+'행동'}else{this.require(!s.aiJokerThisRound&&this.aiJokerCount<2,'상대가 이번 라운드에 이미 조커를 받았습니다.');s.aiJokerThisRound=true;s.ai.push('?');text='조커 카드 · 상대 손패에 조커 1장 추가'}s.aiSkillUses++;s.aiSkillSerial++;s.aiSkillEvent={serial:s.aiSkillSerial,skill:d.skill,name:d.skillName,text,match:s.match,round:s.round};s.aiSkillLog.push(s.aiSkillEvent);s.aiSkillLog=s.aiSkillLog.slice(-3);s.notice=s.aiName+' · '+text;return s.aiSkillEvent}
+ aiStep(){this.active(false);const s=this.s,d=this.difficulty;this.require(s.turn===1,'AI 차례가 아닙니다.');if(d.band===0){const need=this.need(1),cs=[...s.ai,...s.board],strength=cs.length>=5?evalHand(cs)[0]:(s.ai[0][0]===s.ai[1][0]?1:0),high=Math.max(...s.ai.map(c=>R.indexOf(c[0])+2)),roll=this.random();if(need>s.chips[1]*.35&&strength===0&&high<12&&roll<.45){this.act('fold',0,1);return}if(s.chips[0]>0&&s.chips[1]>need+40&&((strength>=2&&roll<.45)||(strength===1&&roll<.2)||(need===0&&high>=12&&roll<.12))){this.act('raise',Math.min(s.chips[1]+s.streetPaid[1],Math.max(this.bigBlind,s.current+this.bigBlind)+Math.floor(this.random()*3)*this.bigBlind),1)}else this.act('call',0,1);return}
+ let equity=this.aiEquity(),event=null;const mayUse=s.aiSkillUses<d.skillLimit&&s.chips[0]>0;
+ if(mayUse&&d.skill==='revolver'&&this.random()<(d.band>=2?.38:.24)){event=this.useOpponentSkill();equity=this.aiEquity()}
+ else if(mayUse&&d.skill==='focus'&&!s.aiFocusUsed&&equity>=.52&&s.chips[1]>this.need(1)+this.bigBlind*2&&this.random()<.65){event=this.useOpponentSkill()}
+ else if(mayUse&&d.skill==='joker'&&!s.aiJokerThisRound&&(s.board.length>=3||this.pot>=this.bigBlind*5)&&this.random()<.7){event=this.useOpponentSkill();equity=this.aiEquity()}
+ const need=this.need(1),max=s.chips[1]+s.streetPaid[1],canRaise=s.chips[0]>0&&max>s.current,potOdds=need/(this.pot+need||1),roll=this.random(),focused=s.aiFocusRemaining>0;
+ if(!focused&&need>0&&((equity<potOdds+.04&&roll<.8)||(equity<.25&&need>s.chips[1]*.2&&roll<.75)))this.act('fold',0,1);
+ else if(canRaise&&(focused||(equity>.66&&roll<d.aggression)||(need===0&&equity>.28&&roll<d.bluff))){const fraction=focused?.7:equity>.8?.85:equity>.65?.6:.4,increment=Math.ceil(Math.max(this.bigBlind,this.pot*fraction)/this.bigBlind)*this.bigBlind,target=Math.min(max,Math.max(this.minRaiseFor(1),s.current+increment));this.act(target===max?'allin':'raise',target,1)}
+ else if(focused)this.act('allin',0,1);else this.act('call',0,1);
+ if(event)s.notice=s.aiName+' · '+event.text+' / '+s.notice}
+
+ jokerReplacements(side=0){const s=this.s,list=side===0?s.player:s.ai,n=list.filter(c=>c==='?').length,known=[...list.filter(c=>c!=='?'),...s.board],deck=s.deck;this.require(n>0&&n<=2&&deck.length>=n,'조커 변환 카드가 부족합니다.');let chosen=deck.slice(0,n),best=evalHand([...known,...chosen]);const sets=k=>{const out=[],go=(start,a)=>{if(a.length===k){out.push(a);return}for(let i=start;i<=known.length-(k-a.length);i++)go(i+1,[...a,known[i]])};go(0,[]);return out};const quads=sets(4);for(let i=0;i<deck.length;i++)for(const four of quads){const v=five([...four,deck[i]]);if(cmp(v,best)>0){best=v;chosen=n===1?[deck[i]]:[deck[i],deck[i===0?1:0]]}}if(n===2){const triples=sets(3);for(let i=0;i<deck.length-1;i++)for(let j=i+1;j<deck.length;j++)for(const three of triples){const v=five([...three,deck[i],deck[j]]);if(cmp(v,best)>0){best=v;chosen=[deck[i],deck[j]]}}}return chosen}
+ enterShowdown(){const s=this.s;s.phase='showdown';s.turn=0;s.aiRevealed=false;for(const side of [s.dealer,1-s.dealer]){const list=side===0?s.player:s.ai,slots=list.map((c,i)=>c==='?'?i:-1).filter(i=>i>=0);if(slots.length){const replacements=this.jokerReplacements(side);for(let i=0;i<slots.length;i++){const c=replacements[i];s.deck.splice(s.deck.indexOf(c),1);list[slots[i]]=c}const change='JOKER '+slots.length+'장 → '+replacements.join(' · ')+' / '+rankNames[evalHand([...list,...s.board])[0]];if(side===0)s.jokerChange=change;else s.aiJokerChange=change}}s.notice='쇼다운 · 내 패와 공용 카드에서 5장을 선택해 주세요'}
+
+
+ bestSelection(){const all=[...this.s.player,...this.s.board];let best=null,pick=[];for(let a=0;a<all.length-4;a++)for(let b=a+1;b<all.length-3;b++)for(let c=b+1;c<all.length-2;c++)for(let d=c+1;d<all.length-1;d++)for(let e=d+1;e<all.length;e++){const ix=[a,b,c,d,e],v=five(ix.map(i=>all[i]));if(!best||cmp(v,best)>0){best=v;pick=ix}}return pick}
+ showdown(indices){const s=this.s,all=[...s.player,...s.board];this.require(s.phase==='showdown','쇼다운이 아닙니다.');this.require(indices.length===5&&new Set(indices).size===5&&indices.every(i=>Number.isInteger(i)&&i>=0&&i<all.length),'서로 다른 카드 5장을 선택해 주세요.');const result=cmp(five(indices.map(i=>all[i])),evalHand([...s.ai,...s.board]));this.finish(result>0?0:result<0?1:-1,true)}
+ finish(winner,reveal){
+   const s=this.s;
+   if(!['betting','showdown'].includes(s.phase))return;
+   const factor=this.profitFactor;
+   this.refundUnmatched();
+   const payout=this.pot;
+   const beforeAward=this.tableEvents && s.chips.slice();
+   s.lastPayout=payout;s.lastBonus=0;s.lastWin=null;
+   if(winner<0){
+     s.chips[0]+=Math.ceil(payout/2);s.chips[1]+=Math.floor(payout/2);
+     s.result='무승부 · 팟 분배';
+   }else{
+     const profit=Math.max(0,payout-s.paid[winner]);
+     s.chips[winner]+=payout;
+     s.matchWins[winner]++;
+     if(winner===0){
+       s.lastBonus=Math.floor(profit*(Math.round(factor*100)-100)/100);
+       s.chips[0]+=s.lastBonus;
+       s.lastWin={principal:s.paid[0],baseProfit:profit,factor,bonus:s.lastBonus,profit:profit+s.lastBonus};
+       s.result='승리! · 이익 '+s.lastWin.profit+' · 원금 '+s.paid[0]+' 반환';
+     }else s.result=s.aiName+' 승리 · '+payout+'칩';
+   }
+   if(beforeAward)this.tableEvents.push({kind:'award',winner,shares:[
+     s.chips[0]-beforeAward[0]-s.lastBonus,s.chips[1]-beforeAward[1]
+   ]});
+   s.lastChipDelta=Number.isSafeInteger(s.roundStartChips)?s.chips[0]-s.roundStartChips:null;
+   s.roundResults.push(winner);
+   s.phase='roundOver';s.paid=[0,0];s.streetPaid=[0,0];s.current=0;s.freeBoost=0;
+   s.aiRevealed=reveal;s.focusRemaining=0;s.aiFocusRemaining=0;
+   s.notice=winner===0?'YOU WIN!':winner===1?'AI WINS':'DRAW';
+   if(Math.max(...s.matchWins)>=3 || s.round===5)this.completeMatch();
+   this.endIfBankrupt();
+ }
+ completeMatch(){
+   const s=this.s;
+   s.phase='shopping';
+   s.played++;
+   if(s.matchWins[0]>=3){
+     s.wins++;s.streak++;s.bestStreak=Math.max(s.bestStreak,s.streak);
+   }else if(s.matchWins[1]>=3)s.streak=0;
+ }
+}
+if(typeof module!=='undefined')module.exports=HoldemGame;
+</script><script src="table-view.js"></script><script src="desktop-audio.js"></script><script src="holdem-fx.js"></script><script src="tutorial-fx.js"></script><script src="shop-cat.js"></script><script src="shop-view.js"></script><script>'use strict';
+window.MonsterTutorial = class MonsterTutorial {
+ constructor(content,options){
+   this.options=options;
+   this.root=content.attachShadow({mode:'open'});
+   this.fx=new TutorialFX(this);
+   this.reset();
+ }
+ reset(){
+   this.state={step:0,flop:false,dealt:false,turn:false,river:false,outcome:false,selected:[],rank:0};
+   this.destroyed=false;this.feedback='';this.hint=false;
+   this.fx.reset();
+   this.render();
+ }
+ get board(){return ['K♠','T♠','2♦','9♥','A♠']}
+ get hand(){return ['Q♠','J♠']}
+ get step(){return this.state.step}
+ get visible(){return this.step>=9?5:this.step===8?(this.state.river?5:4):this.step>=7?4:this.step===6?(this.state.turn?4:3):this.step>=2?3:this.step===1&&this.state.flop?3:0}
+ get paid(){return this.step>=8?120:this.step>=6?60:this.step>=4?20:0}
+ get dealt(){return this.step>=5||this.step===4&&this.state.dealt}
+ advance(){if(this.step>=11)return;this.state.step++;if(this.step===11)this.options.complete();this.feedback='';this.hint=false;this.render()}
+ reveal(key){this.state[key]=true;this.render()}
+ card(c,{hidden=false,empty=false,small=false,picked=false,index=null}={}){const cls='training-card'+(hidden?' back':'')+(empty?' empty':'')+(small?' small':'')+(picked?' picked':'')+(!hidden&&!empty&&'♥♦'.includes(c?.[1])?' red':'');const inside=hidden||empty?'':CloverTable.cardFace(c);if(index!==null)return `<button class="${cls}${this.hint&&[0,1,2,3,6].includes(index)?' suggested':''}" data-pick="${index}" aria-label="${c[0]==='T'?'10':c[0]}${c[1]} 선택" aria-pressed="${picked}">${inside}</button>`;return `<div class="${cls}" ${empty?'aria-hidden="true"':`aria-label="${hidden?'뒷면':c}"`}>${inside}</div>`}
+ get speech(){return [
+ ['처음 보는 얼굴이네요.','저는 이 컴퓨터 속, 이 테이블에 먼저 살고 있던 그림자입니다. 제가 한 판 가르쳐드리겠습니다. 상대보다 강한 <em>다섯 장의 조합</em>을 만들면 이깁니다. 준비되셨나요?'],
+ ['우선, 테이블을 보세요.','바닥에 놓인 패는 <em>공용 카드</em>입니다. 당신도, 저도 함께 쓸 수 있죠. 처음에는 세 장을 보여드리겠습니다. 남은 두 장은 배팅이 이어지는 동안 한 장씩 열립니다.'],
+ ['강한 패의 모양부터 기억해 두세요.','같은 무늬로 이어진 다섯 장은 <em>스트레이트 플러시</em>, 같은 숫자 네 장은 <em>포카드</em>, 세 장과 한 쌍은 <em>풀하우스</em>입니다. 아래 이름을 눌러 모양을 살펴보세요. 결국 쓸 수 있는 건 다섯 장뿐입니다.'],
+ ['첫 배팅입니다.','먼저 <em>20칩</em>을 테이블에 놓아보세요. 제가 같은 금액을 따라 내겠습니다. 이렇게 양쪽이 걸어둔 칩을 모아 <em>팟</em>이라고 부릅니다. 이긴 쪽이 가져갑니다.'],
+ ['이제 당신의 패를 드리죠.','바닥의 카드만으로는 누구도 알 수 없습니다. 이번에는 <em>당신만 사용하는 두 장</em>입니다. 받아서 확인해 보세요. 나중에 이 손패와 바닥의 공용 카드에서 다섯 장을 고르게 됩니다.'],
+ ['두 번째 배팅을 해보세요.','손패가 보이니 생각이 달라지셨나요? 이번에는 <em>40칩을 더</em> 놓아보세요. 저도 따라 내겠습니다. 지금은 흐름을 배우는 수업이니, 제가 정해둔 금액으로 진행하겠습니다.'],
+ ['네 번째 카드를 공개하겠습니다.','배팅이 맞춰졌습니다. 바닥의 카드를 <em>한 장 더</em> 열어보세요. 새로운 카드 한 장이 지금의 조합을 바꿀 수도 있습니다. 내 손패와 함께 보세요.'],
+ ['세 번째 배팅입니다.','마지막 카드를 보기 전에 <em>60칩을 더</em> 걸어보세요. 이번 수업의 마지막 배팅입니다. 실제 대결에서는 상황에 따라 체크, 콜, 레이즈 또는 폴드를 고르게 됩니다.'],
+ ['마지막 한 장입니다.','바닥에 <em>다섯 번째 카드</em>가 기다립니다. 직접 공개해 보세요. 무슨 패가 완성될지, 이제 끝까지 보겠습니다.'],
+ ['당신의 다섯 장을 고르세요.','손패 두 장과 바닥의 다섯 장, 모두 일곱 장입니다. 그중 <em>가장 강한 다섯 장</em>을 직접 골라보세요. 같은 무늬로 <em>10, J, Q, K, A</em>가 이어지는지 살펴보세요. 선택한 카드는 다시 눌러 뺄 수 있습니다.'],
+ ['이제, 서로의 패를 볼 시간입니다.','당신은 <em>가장 높은 스트레이트 플러시</em>를 완성했습니다. 제 패도 공개해 보세요. 둘의 조합을 비교하면 누가 팟을 가져갈지 알 수 있습니다.'],
+ ][this.step]}
+ get primary(){const p=this.step,s=this.state;return p===0?'이야기를 듣겠습니다 →':p===1?(s.flop?'강한 조합을 알려주세요 →':'바닥의 세 장 공개'):p===2?'첫 배팅을 해보겠습니다 →':p===3?'20칩 배팅':p===4?(s.dealt?'두 번째 배팅으로 →':'카드 받기'):p===5?'40칩 추가 배팅':p===6?(s.turn?'세 번째 배팅으로 →':'네 번째 카드 공개'):p===7?'60칩 추가 배팅':p===8?(s.river?'다섯 장 고르기 →':'다섯 번째 카드 공개'):p===9?'이 다섯 장으로 승부':s.outcome?'승부를 확인했습니다 →':'괴물의 패 공개'}
+ action(){const p=this.step,s=this.state;if(p===1&&!s.flop){this.reveal('flop');return}if(p===4&&!s.dealt){this.reveal('dealt');return}if(p===6&&!s.turn){this.reveal('turn');return}if(p===8&&!s.river){this.reveal('river');return}if(p===9){if(s.selected.length!==5)return;const all=[...this.hand,...this.board];if(cmp(five(s.selected.map(i=>all[i])),evalHand(all))!==0){this.feedback='조합을 한 번 더 보세요. 같은 ♠ 무늬의 10 · J · Q · K · A를 찾아보세요.';this.hint=true;this.render();return}}if(p===10&&!s.outcome){s.outcome=true;this.render();return}if(p===11){this.options.close();return}this.advance()}
+ pick(i){const a=this.state.selected;if(a.includes(i))this.state.selected=a.filter(v=>v!==i);else if(a.length<5)a.push(i);else this.feedback='다섯 장이 선택되어 있습니다. 바꾸려면 선택한 카드 한 장을 먼저 빼세요.';this.render()}
+ ranks(){const examples=[{name:'스트레이트 플러시',cards:['T♠','J♠','Q♠','K♠','A♠'],desc:'같은 무늬로 이어진 다섯 장. 이 조합이 가장 높은 스트레이트 플러시입니다.'},{name:'포카드',cards:['Q♠','Q♥','Q♦','Q♣','3♠'],desc:'같은 숫자 네 장입니다. 네 장의 숫자가 클수록 강합니다.'},{name:'풀하우스',cards:['8♠','8♥','8♦','K♣','K♦'],desc:'같은 숫자 세 장과, 다른 숫자 두 장이 함께 있습니다.'}],e=examples[this.state.rank];return `<section class="rank-lesson"><div class="rank-tabs" aria-label="상위 조합">${examples.map((r,i)=>`<button data-rank="${i}" class="${i===this.state.rank?'active':''}" aria-pressed="${i===this.state.rank}">${r.name}</button>`).join('')}</div><div class="rank-cards">${e.cards.map(c=>this.card(c,{small:true})).join('')}</div><p>${e.desc}</p></section>`}
+ outcome(){const chosen=five(this.state.selected.map(i=>[...this.hand,...this.board][i])),enemy=evalHand(['9♣','9♦',...this.board]),winner=cmp(chosen,enemy)>0;return `<div class="outcome-panel"><small>SHOWDOWN</small><h2>${winner?'당신의 승리':'괴물의 승리'}</h2><div>당신 · ${rankNames[chosen[0]]}</div><div>그림자 · ${rankNames[enemy[0]]}</div><p>팟 240칩 → ${winner?'당신':'그림자'}<br><span>수업에서 걸어본 칩은 실제 기록에 반영되지 않습니다.</span></p></div>`}
+ render(){if(this.destroyed)return;const p=this.step,s=this.state;
+ if(!this.page){
+   const css=document.createElement('link');css.rel='stylesheet';css.href='table-view.css';
+   this.page=document.createElement('div');this.page.style.height='100%';
+   this.root.append(css,this.page);
+ }
+ this.options.status.textContent='그림자의 수업 · '+(p+1)+' / 12';
+ this.page.innerHTML=CloverTable.lesson(this);
+ this.fx.bind();
+ this.root.querySelector('[data-action]').onclick=()=>this.action();this.root.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>this.pick(Number(b.dataset.pick)));this.root.querySelectorAll('[data-rank]').forEach(b=>b.onclick=()=>{s.rank=Number(b.dataset.rank);this.render()});this.root.querySelector('[data-hint]')?.addEventListener('click',()=>{this.hint=true;this.feedback='같은 ♠ 무늬의 10, J, Q, K, A를 차례로 골라보세요.';this.render()});this.root.querySelector('[data-replay]')?.addEventListener('click',()=>this.reset());
+ if(p===11)this.root.querySelector('[data-action]').focus({preventScroll:true});
+ }
+ destroy(){this.destroyed=true;this.fx.destroy();this.root.host.remove()}
+};
+</script><script>'use strict';
+const $=s=>document.querySelector(s),SAVE_KEY='pixel-holdem-desktop-v1',SETTINGS_KEY='pixel-holdem-desktop-settings',ONBOARDING_KEY='pixel-holdem-onboarding-v2';
+let game,settings={theme:'day',sound:false,motion:true,paused:false},gameRoot=null,selected=[],aiTimer=null,notificationTimer,zIndex=10,activeId='',gameMounted=false,saveFailed=false;
+try{Object.assign(settings,JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}'))}catch{}
+let tutorialCompleted=false;
+try{
+ const history=JSON.parse(localStorage.getItem(ONBOARDING_KEY));
+ tutorialCompleted=history?.completed===true || history?.installed===true;
+ // Older saves mixed the installation flag with the last practice hand.
+ if(history?.version===1)localStorage.setItem(ONBOARDING_KEY,JSON.stringify({completed:tutorialCompleted}));
+}catch{}
+function completeTutorial(){
+ tutorialCompleted=true;
+ try{localStorage.setItem(ONBOARDING_KEY,JSON.stringify({completed:true}))}catch{}
+}
+function readRecord(){
+ const raw=localStorage.getItem(SAVE_KEY);
+ try{return JSON.parse(raw)}catch{return null}
+}
+let savedRun='',runId=window.fcNewGameId || '';
+try{
+ const saved=readRecord();
+ savedRun=saved?.runId || '';
+ runId=runId || savedRun;
+ game=new HoldemGame(saved && !window.fcNewGameId ? normalizeSave(saved) : null,Math.random,false);
+}catch{game=new HoldemGame(null,Math.random,false)}
+function writeRecord(record){
+ if(window.fcNewGameId!==undefined && !parent.clover.ownsDesktop(window))
+   throw Error('종료된 컴퓨터 세션입니다.');
+ if((readRecord()?.runId || '')!==savedRun)throw Error('다른 게임 기록이 시작되었습니다.');
+ record.runId=runId;
+ localStorage.setItem(SAVE_KEY,JSON.stringify(record));
+ savedRun=runId;
+}
+const apps=[['settings','설정','control.exe'],['tutorial','튜토리얼','readme.hlp'],['game','PIXEL HOLD’EM','holdem.exe'],['shop','상점','shop.exe'],['skills','스킬','skills.exe']],wins=new Map();
+const icons={game:'<path fill="#eae8cd" d="M3 5h18v24H3z"/><path fill="#b9bda9" d="m9 1 20 4-5 24-18-4z"/><path fill="#f8f4dd" d="m12 2 17 4-5 24-17-4z"/><path fill="#335e50" d="m18 9-6 7h4l-1 6 7-7h-4z"/><path fill="#c05b4e" d="M5 8h4v4H5z"/>',settings:`<g shape-rendering="crispEdges">
+  <path fill="#28313c" d="M13 1h6v3h3V3h3v1h2v2h1v3h-2v3h3v1h2v7h-3v2h-2v2h2v3h-2v2h-4v-2h-3v4h-6v-3h-3v1H7v-1H5v-2H4v-3h2v-3H2v-1H1v-6h3v-1h2V9H4V6h2V4h4v2h3z"/>
+  <path fill="#56606c" d="M14 2h4v4h4V5h3v2h2v2h-2v4h3v1h2v4h-3v2h-2v4h2v2h-2v2h-2v-2h-5v4h-4v-3h-4v1H8v-2H6v-2h2v-5H4v-1H2v-4h4v-2h2V8H6V6h3v1h5z"/>
+  <path fill="#9ba3aa" d="M14 2h4v3h4V4h3v2h1v2h-2v4h3v1h3v4h-4v2h-2v4h2v2h-2v2h-2v-2h-4v3h-4v-3h-4v1H8v-2H6v-2h2v-4H5v-1H2v-4h4v-2h2V8H6V6h2V5h2v2h4z"/>
+  <path fill="#d0d5d8" d="M14 2h3v3h4v2h2V5h2v3h-2v4h3v2h3v2h-4v3h-2v3h2v2h-2v1h-2v-2h-4v4h-2v-3h-4v-2H9v2H7v-2h2v-4H6v-2H3v-2h4v-3h2V8H7V6h2v1h2v1h3z"/>
+  <path fill="#edf0ed" d="M14 2h3v1h-2v3h-1zM7 6h2v1H7zM3 13h4v1H3zM9 10h2V8h3v1h-2v2H9zM23 5h2v1h-2z"/>
+  <path fill="#454e58" d="M13 8h6v1h2v2h2v2h1v5h-1v2h-2v2h-2v1h-6v-1h-2v-2H9v-2H8v-5h1v-2h2V9h2z"/>
+  <path fill="#7d8790" d="M13 9h6v1h2v2h1v2h1v4h-2v2h-2v2h-6v-1h-2v-2h-1v-6h1v-2h2z"/>
+  <path fill="#e6e8e6" d="M14 10h4v1h2v2h1v1h1v3h-1v2h-2v1h-2v1h-3v-1h-2v-2h-1v-5h1v-2h2z"/>
+  <path fill="#34404b" d="M14 12h4v1h1v1h1v3h-1v1h-1v1h-4v-1h-1v-1h-1v-3h1v-1h1z"/>
+  <path fill="#7b858f" d="M15 13h3v1h1v3h-2v1h-3v-1h-1v-2h2z"/><path fill="#ccd2d5" d="M15 14h3v2h-2v1h-2v-2h1z"/>
+</g>`,shop:`<g shape-rendering="crispEdges">
+  <path fill="#342a2b" d="M7 1h18v1h2v1h2v2h1v2h1v5h-1v2h-2v14h1v3H3v-3h1V14H2v-2H1V7h1V5h1V4h1V3h2V2h1z"/>
+  <path fill="#5e3c2b" d="M4 11h24v18H4z"/><path fill="#302c30" d="M6 13h20v6H6z"/>
+  <path fill="#4c4843" d="M8 14h15v1h2v3H8z"/><path fill="#655346" d="M10 15h3v3h-3zm6 1h3v2h-3z"/>
+  <path fill="#ab6d35" d="M5 13h2v6H5zm20 0h2v6h-2z"/><path fill="#d08b45" d="M5 14h1v4H5zm20 0h1v4h-1z"/>
+  <path fill="#633826" d="M4 18h24v11H4z"/><path fill="#bd7936" d="M5 19h22v9H5z"/><path fill="#df9b4a" d="M5 19h22v1H5zm0 1h1v7H5z"/>
+  <path fill="#8f572b" d="M7 21h18v6H7z"/><path fill="#a36532" d="M8 22h16v4H8z"/><path fill="#8c5329" d="M5 27h20v1H5z"/>
+  <path fill="#462d21" d="M3 29h26v1H3z"/><path fill="#b78042" d="M4 28h24v1H4z"/><path fill="#e2ac65" d="M5 28h14v1H5z"/>
+  <path fill="#773125" d="M7 2h18v1h2v1h1v2h1v1h1v5h-1v1h-2v1H5v-1H3v-1H2V7h1V5h2V3h2z"/>
+  <path fill="#b33c2e" d="M7 3h17v1h3v1h1v2h1v4h-1v2H4v-1H3V8h1V6h1V5h2z"/>
+  <path fill="#cf5140" d="M7 3h17v1h2v1h1v2h1v2H4V7h1V5h2z"/><path fill="#eb7761" d="M7 3h17v1H7zM5 5h2v1H5z"/>
+  <path fill="#d6c2a9" d="M10 3h4v3h-1v6h-1v1H8v-1H7V8h1V6h1V4h1zm8 0h4v1h1v2h1v2h1v4h-1v1h-4v-1h-1V6h-1z"/>
+  <path fill="#f3e8d3" d="M10 3h4v2h-1v4H8V7h1V5h1zm8 0h4v2h1v2h1v2h-5V6h-1z"/>
+  <path fill="#fff7e6" d="M11 3h3v2h-4V4h1zm7 0h4v1h1v1h-5z"/>
+  <path fill="#a33229" d="M3 10h4v2H4v-1H3zm10 0h6v2h-1v1h-4v-1h-1zm12 0h4v1h-1v2h-3z"/>
+  <path fill="#ebae5e" d="M8 21h3v1H9v1h2v1h1v1h-1v1H8v-1h3v-1H9v-1H8zm5 0h1v2h1v-2h1v5h-1v-2h-1v2h-1zm5 0h2v1h1v3h-1v1h-2v-1h-1v-3h1zm0 1v3h2v-3zm4-1h3v1h1v2h-1v1h-2v1h-1zm1 1v2h2v-2z" fill-rule="evenodd"/>
+</g>`,skills:'<path fill="#6c6293" d="M3 3h26v27H3z"/><path fill="#bdb3cd" d="M6 2h20v25H6z"/><path fill="#f0d274" d="m18 4-9 13h7l-3 10 12-15h-7l4-8z"/><path fill="#eee7d1" d="M3 28h27v3H3z"/>',tutorial:'<path fill="#e9e8d5" d="M5 1h16l7 7v23H5z"/><path fill="#a0b8b4" d="M21 1v8h7z"/><path fill="#375e83" d="M11 10h10v3h3v6h-6v3h-4v-6h6v-3h-5v3h-4zm3 14h4v4h-4z"/>'};
+const icon=id=>`<svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true">${icons[id]}</svg>`,fmt=n=>Math.floor(n).toLocaleString('ko-KR');
+function notify(t){$('#notification').textContent=t;$('#notification').style.display='block';clearTimeout(notificationTimer);notificationTimer=setTimeout(()=>$('#notification').style.display='none',3200)}
+let bankruptcyAnnounced=false, desktopInitialized=false;
+function notifyBankruptcy(){
+ const s=game.s;
+ const terminal=s.phase==='bankrupt' && s.chips[0]===0 && s.paid.every(n=>n===0)
+   && (s.bankruptcyEnding===true || (s.bankruptcyEnding==null && !s.roomEscape));
+ if(terminal && !bankruptcyAnnounced && parent!==window)
+   parent.postMessage({type:'PLAYER_BANKRUPT',phase:'bankrupt',runId},window.origin);
+ bankruptcyAnnounced=terminal;
+}
+function persist(){try{writeRecord(game.s);localStorage.setItem(SETTINGS_KEY,JSON.stringify({...settings,paused:false}));saveFailed=false}catch{saveFailed=true}$('#save-indicator').title=saveFailed?'저장 공간을 사용할 수 없습니다. 설정에서 기록을 내보내세요.':'진행 상황 저장됨';$('#save-indicator').textContent=saveFailed?'!':'▣';notifyBankruptcy()}
+function announceRoom(type){
+ if(parent!==window)parent.postMessage({type,item:'room_key',stage:game.s.roomEscape,runId},window.origin);
+}
+window.roomDelivery={
+ get runId(){return runId},
+ get fresh(){return desktopInitialized && game.s.phase==='ready' && game.s.roomEscape===0},
+ get stage(){return game.s.roomEscape},
+ get doorNoteDelivered(){return game.s.doorNoteDelivered!==false},
+ get doorWatchSeen(){return game.s.doorWatchSeen===true},
+ commitDoorEvent(field){
+   if(field!=='doorNoteDelivered' && field!=='doorWatchSeen')return false;
+   if(game.s[field]===true)return true;
+   try{writeRecord({...game.s,[field]:true})}catch{return false}
+   game.s[field]=true;
+   return true;
+ },
+ get bankruptcyAnnounced(){return bankruptcyAnnounced},
+ advance(next){
+   if(![2,3].includes(next)||game.s.roomEscape!==next-1)return false;
+   const record={...game.s,roomEscape:next};
+   try{writeRecord(record)}catch{return false}
+   game.s.roomEscape=next;
+   return true;
+ }
+};
+function orderRoomKey(){
+ const previous=structuredClone(game.s);
+ try{
+   game.buyRoomKey();
+   try{writeRecord(game.s)}
+   catch{game.s=previous;throw Error('진행을 저장할 수 없어 구매가 취소되었습니다.')}
+   announceRoom('ROOM_KEY_PURCHASED');
+   renderAll();notify('배송이 완료되었습니다.');return true;
+ }catch(e){notify(e.message);return false}
+}
+function beep(){if(!settings.sound)return;try{window.gameAudio??=new(window.AudioContext||window.webkitAudioContext)();const a=window.gameAudio,o=a.createOscillator(),g=a.createGain();a.resume();o.type='square';o.frequency.value=540;g.gain.value=.02;o.connect(g);g.connect(a.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.08);o.stop(a.currentTime+.08)}catch{}}
+const desktopShortcuts = [
+ ['settings','설정'], ['tutorial','튜토리얼'], ['shop','상점'], ['game','홀덤']
+];
+const shortcutArt = {
+ tutorial:'<path fill="#182433" d="M7 6h3V3h13v3h3v9h-3v3h-4v5h-7v-8h4v-3h4V9h-7v4H7zm5 19h7v6h-7z"/><path fill="#ffdf47" d="M9 7h3V5h10v2h2v7h-3v3h-4v4h-3v-5h3v-3h5V8H11v3H9zm5 20h3v3h-3z"/>',
+ game:'<path fill="#342c29" d="M5 1h22v30H5z"/><path fill="#f9efcf" d="M7 3h18v26H7z"/><path fill="#a91c21" d="M9 8h4V6h3v2h3V6h3v2h1v6h-2v3h-3v3h-2v2h-2v-3h-2v-3h-2v-3H9z"/>'
+};
+function shortcutIcon(id) {
+ return shortcutArt[id] ? '<svg class="app-icon" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">'+shortcutArt[id]+'</svg>' : icon(id);
+}
+function setStartMenu(open) {
+ $('#start-menu').hidden=!open;
+ $('#start-button').setAttribute('aria-expanded',String(open));
+}
+function renderDesktopApps() {
+ const desktop=$('#desktop-icons'), menu=$('#start-apps');
+ desktop.replaceChildren();menu.replaceChildren();
+ for(const [id,name] of desktopShortcuts) {
+   const button=document.createElement('button');
+   button.className='desktop-icon';button.dataset.app=id;
+   button.innerHTML=shortcutIcon(id)+'<span>'+name+'</span>';
+   button.onclick=()=>openApp(id,'desktop');desktop.append(button);
+ }
+ for(const [id,name] of apps) {
+   const button=document.createElement('button');
+   button.dataset.app=id; button.innerHTML=shortcutIcon(id)+name;
+   button.onclick=()=>{setStartMenu(false);openApp(id,'desktop')};menu.append(button);
+ }
+}
+$('.tray-settings').innerHTML=icon('settings');
+$('.tray-settings').onclick=()=>openApp('settings');
+renderDesktopApps();
+function animateTaskbarTransition(w){
+ const {el,task,minimized}=w;
+ const from=el.getBoundingClientRect(),to=task.getBoundingClientRect();
+ if(!settings.motion||matchMedia('(prefers-reduced-motion: reduce)').matches||
+    !el.animate||!from.width||!from.height||!to.width||!to.height){
+   el.hidden=minimized;
+   return;
+ }
+ const full={transformOrigin:'0 0',transform:'none',opacity:1};
+ const compact={transformOrigin:'0 0',transform:`translate(${to.left-from.left}px, ${to.top-from.top}px) scale(${to.width/from.width}, ${to.height/from.height})`,opacity:0.15};
+ el.inert=true;
+ const animation=el.animate([full,compact],{
+   duration:300,easing:'ease-in-out',direction:minimized?'normal':'reverse',fill:'both'
+ });
+ w.animation=animation;
+ animation.onfinish=()=>{
+   el.hidden=minimized;
+   el.inert=false;
+   animation.cancel();
+   w.animation=null;
+ };
+}
+function minimizeApp(id){
+ const w=wins.get(id);
+ if(!w||w.minimized||w.animation)return;
+ const returnToTable=id==='shop' && w.returnToTable && activeId===id;
+ w.minimized=true;
+ w.shopCat?.sync();
+ w.lesson?.fx.sync();
+ w.task.classList.remove('active');
+ if(activeId===id)activeId='';
+ if(w.el.contains(document.activeElement))w.task.focus({preventScroll:true});
+ scheduleAI();
+ animateTaskbarTransition(w);
+ if(returnToTable)refocusTable();
+}
+function focusApp(id){
+ const w=wins.get(id);
+ if(!w||w.animation)return;
+ const restoring=w.minimized;
+ w.minimized=false;
+ activeId=id;
+ w.el.hidden=false;
+ w.el.style.zIndex=++zIndex;
+ for(const [key,v]of wins){
+   v.task.classList.toggle('active',key===id);
+   v.el.dataset.active=String(key===id);
+   v.shopCat?.sync();
+   v.lesson?.fx.sync();
+ }
+ scheduleAI();
+ if(restoring){
+   animateTaskbarTransition(w);
+ }
+}
+const launchDots=['.','..','...','... .','... ..','... ...'];
+async function launchFromDesktop(id){
+ if($('#app-loading'))return;
+ const dialog=document.createElement('dialog');
+ dialog.id='app-loading';
+ dialog.setAttribute('aria-label',apps.find(app=>app[0]===id)[1]+' 실행 중');
+ dialog.innerHTML='<strong>Fatal clover</strong><span class="dots" aria-hidden="true">.</span>';
+ dialog.addEventListener('cancel',event=>event.preventDefault());
+ $('#desktop').append(dialog);
+ dialog.showModal();
+ const dots=dialog.querySelector('.dots');
+ let index=0;
+ const ticker=setInterval(()=>{
+   index=(index+1)%launchDots.length;
+   dots.textContent=launchDots[index];
+ },180);
+ try{
+   const ready=[new Promise(resolve=>setTimeout(resolve,1800)),document.fonts.ready];
+   if(id==='game'){
+     const dealer=new Image();dealer.src='byron-dealer.png';ready.push(dealer.decode());
+   }
+   await Promise.all(ready);
+   // Desktop timers resume when the player returns to the computer.
+   await new Promise(resolve=>setTimeout(resolve,0));
+   dialog.close();
+   showApp(id);
+ }catch(error){notify('프로그램을 준비하지 못했습니다. 다시 실행하세요.');console.error(error);}
+ finally{clearInterval(ticker);dialog.remove();}
+}
+function openApp(id,source){
+ if(id==='tutorial')TutorialFX.prepare();
+ if(id==='game'||id==='shop')HoldemFX.warm(id);
+ const w=wins.get(id);
+ if(w?.animation)return;
+ // Closing Hold’em shelves the existing hand and hides the window without minimizing it.
+ const needsLaunch=!w || (id==='game' && w.el.hidden && !w.minimized);
+ if(source==='desktop' && needsLaunch && ['game','shop','tutorial'].includes(id)){
+   launchFromDesktop(id);
+   return;
+ }
+ showApp(id);
+ if(source==='table' && id==='shop')wins.get(id).returnToTable=true;
+}
+function finishTutorial(){
+ closeAux('tutorial');
+ for(const [id,w] of wins){
+   if(!w.minimized && !w.el.hidden)minimizeApp(id);
+ }
+ $('#desktop-icons [data-app="tutorial"]').focus({preventScroll:true});
+}
+function refocusTable(){
+ const w=wins.get('game');
+ if(w && !w.minimized && !w.el.hidden)focusApp('game');
+}
+function closeAux(id){
+ const w=wins.get(id),returnToTable=id==='shop' && w.returnToTable && activeId===id;
+ w.shopCat?.destroy();
+ w.lesson?.destroy();w.el.remove();w.task.remove();wins.delete(id);
+ if(activeId===id)activeId='';
+ scheduleAI();
+ if(id==='shop')HoldemFX.tracks.shop.offset=0;
+ if(returnToTable)refocusTable();
+}
+function showApp(id){let opening;if(id==='game'&&game.s.phase==='ready'){opening=captureTableEvents(()=>game.deal());persist()}if(wins.has(id)){focusApp(id);renderAll();if(opening)tableFX?.present(opening,game.bigBlind);return}const [_,name,file]=apps.find(a=>a[0]===id),el=document.createElement('section');el.className='window '+(id==='game'?'game':'aux');el.dataset.app=id;el.setAttribute('aria-label',name);if(id==='shop'){el.style.left=Math.max(5,(innerWidth-Math.min(760,innerWidth-10))/2)+'px';el.style.top='5px'}else if(id!=='game'){el.style.left=Math.max(12,Math.min(innerWidth-(id==='tutorial'?700:480),innerWidth*.52))+'px';el.style.top=(65+wins.size*15)+'px';if(id!=='tutorial')el.style.maxHeight='calc(100dvh - '+(parseFloat(el.style.top)+48)+'px)'}el.innerHTML=`<header class="window-title">${icon(id)}<span>${name}${id==='game'?' — HEADS UP':''}</span><button data-min aria-label="최소화">_</button><button data-max aria-label="최대화 또는 복원">□</button><button data-close aria-label="닫기">×</button></header><div class="window-menu"><span>${file}</span><span>${id==='game'?'HEADS UP · TEXAS HOLD’EM':'PIXEL SYSTEMS'}</span></div><div class="window-content"></div><div class="window-status"><span data-app-status></span><span>PIXEL 98</span></div>`;$('#windows').append(el);const task=document.createElement('button');task.className='task';task.innerHTML=icon(id)+name;$('#tasks').append(task);const w={el,task,minimized:false,animation:null};wins.set(id,w);
+ task.onclick=()=>{
+   if(w.animation||w.shopCat?.busy)return;
+   if(!el.hidden&&activeId===id)minimizeApp(id);
+   else focusApp(id);
+ };el.onpointerdown=()=>focusApp(id);el.querySelector('[data-min]').onclick=()=>minimizeApp(id);el.querySelector('[data-close]').onclick=()=>{if(id==='game'){el.hidden=true;task.classList.remove('active');activeId='';scheduleAI();HoldemFX.tracks.game.offset=0;notify('게임을 보관했습니다. 아이콘을 눌러 이어서 플레이하세요.')}else closeAux(id)};el.querySelector('[data-max]').onclick=()=>toggleMaximize(id);const bar=el.querySelector('.window-title');bar.ondblclick=e=>{if(!e.target.closest('button')&&!w.shopCat?.busy)toggleMaximize(id)};bar.onpointerdown=e=>{if(e.target.closest('button')||el.dataset.max)return;const r=el.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;bar.setPointerCapture(e.pointerId);bar.onpointermove=ev=>{el.style.left=Math.max(0,Math.min(innerWidth-130,ev.clientX-dx))+'px';el.style.top=Math.max(0,Math.min(innerHeight-100,ev.clientY-dy))+'px'};bar.onpointerup=()=>{bar.onpointermove=null};bar.onpointercancel=()=>bar.onpointermove=null};if(id==='game')mountGame(el.querySelector('.window-content'));else renderAux(id);if(id==='game'||id==='tutorial')toggleMaximize(id);else focusApp(id);renderAll();if(opening)tableFX?.present(opening,game.bigBlind);if(id==='game'&&game.s.pending)revolverDialog()}
+function gameVisible(){
+ const table=wins.get('game'),lesson=wins.get('tutorial');
+ if(!table||table.minimized||table.el.hidden||settings.paused||document.hidden)return false;
+ return !lesson||lesson.minimized||lesson.el.hidden||Number(lesson.el.style.zIndex)<Number(table.el.style.zIndex);
+}
+let tableFX,tableModel,desktopPaused=DesktopAudio.hosted() && !parent.clover.desktopRunning;
+function syncTableMedia(){
+ const w=wins.get(activeId);
+ const visible=w && !w.minimized && !w.el.hidden && !desktopPaused && !document.hidden;
+ const id=visible && activeId==='shop'?'shop':visible && activeId==='game' && !settings.paused?'game':'';
+ HoldemFX.music(id);
+ tableFX?.sync(id==='game',settings.motion);
+}
+window.addEventListener('fc-desktop-paused',e=>{desktopPaused=e.detail;syncTableMedia()});
+window.addEventListener('pagehide',()=>{desktopPaused=true;syncTableMedia()});
+window.addEventListener('pageshow',()=>{desktopPaused=DesktopAudio.hosted() && !parent.clover.desktopRunning;syncTableMedia()});
+function captureTableEvents(action){
+ const model=game,events=[];
+ model.tableEvents=events;
+ try{action()}finally{delete model.tableEvents}
+ return events;
+}
+function scheduleAI(){syncTableMedia();clearTimeout(aiTimer);if(!gameVisible()||game.s.phase!=='betting'||game.s.turn!==1||game.s.pending)return;aiTimer=setTimeout(()=>execute(()=>game.aiStep()),settings.motion?700:130)}
+function execute(action,successSound=beep){try{const band=game.difficulty.band,events=captureTableEvents(action);if(game.difficulty.band>band)notify(game.difficulty.label+' 진입 · 블라인드 '+fmt(game.smallBlind)+' / '+fmt(game.bigBlind)+' · 판돈 지원 '+fmt(game.s.stageGrant)+' 칩');if(!events.some(e=>e.kind!=='deal'))successSound();persist();renderAll();scheduleAI();tableFX?.present(events,game.bigBlind)}catch(e){notify(e.message)}}
+function mountGame(content) {
+ const host=document.createElement('div');
+ host.id='game-host';
+ content.append(host);
+ gameRoot=host.attachShadow({mode:'open'});
+ gameRoot.innerHTML=CloverTable.gameMarkup();
+ tableFX=new HoldemFX.Table(gameRoot);
+ const q=id=>gameRoot.getElementById(id);
+ const menu=gameRoot.querySelector('[data-pop="menu"]');
+ const inventory=gameRoot.querySelector('[data-pop="inventory"]');
+ const menuButton=gameRoot.querySelector('[data-table="menu"]');
+ const inventoryButton=gameRoot.querySelector('[data-table="inventory"]');
+ function setPanels(show) {
+   menu.hidden=show!=='menu';inventory.hidden=show!=='inventory';
+   menuButton.setAttribute('aria-expanded',String(!menu.hidden));
+   inventoryButton.setAttribute('aria-expanded',String(!inventory.hidden));
+ }
+ setPanels('');
+ gameRoot.addEventListener('click',e=>{
+   const item=e.target.closest('[data-use]');
+   if(item){useInventoryItem(Number(item.dataset.use));return}
+   const button=e.target.closest('[data-table]');
+   if(!button){if(!e.target.closest('[data-pop]'))setPanels('');return}
+   const action=button.dataset.table;
+   if(action==='menu'){setPanels(menu.hidden?'menu':'');return}
+   if(action==='inventory'){setPanels(inventory.hidden?'inventory':'');return}
+   setPanels('');
+   if(action==='close'){inventoryButton.focus();return}
+   if(action==='pause'){settings.paused=true;persist();renderAll();scheduleAI();return}
+   openApp(action,'table');
+ });
+ q('next-round').onclick=()=>execute(()=>{selected=[];game.next()});
+ for(const [id,action] of [['fold','fold'],['check','call'],['raise','raise'],['allin','allin']]){
+   q(id).onclick=()=>execute(()=>game.act(action,Number(q('amount').value)));
+ }
+ q('amount').oninput=()=>q('amountText').textContent=fmt(Number(q('amount').value));
+ q('pickConfirm').onclick=()=>execute(()=>{game.showdown(selected);selected=[]});
+ q('pickBest').onclick=()=>{selected=game.bestSelection();renderGame()};
+ gameMounted=true;
+}
+function useInventoryItem(i) {
+ if(i===3)peekDialog();
+ else execute(()=>{game.useItem(i);notify(game.s.notice);focusApp('game')});
+}
+
+
+function toggleMaximize(id){const w=wins.get(id);if(!w)return;const el=w.el,button=el.querySelector('[data-max]');if(el.dataset.max)delete el.dataset.max;else el.dataset.max='1';const max=el.dataset.max==='1';button.textContent=max?'▣':'□';button.setAttribute('aria-label',max?'원래 크기로 복원':'최대화');button.setAttribute('aria-pressed',String(max));button.title=max?'원래 크기로 복원':'최대화';focusApp(id)}
+const card=CloverTable.face;
+let oddsCacheKey='',oddsCache='';function calculateOdds(){const s=game.s;if(game.jokerCount)return '<span>보유 조커</span><span class="pct">'+game.jokerCount+'장</span><span>변환 시점</span><span class="pct">쇼다운</span><span>최적 조합</span><span class="pct">자동 선택</span>';const known=[...s.player.filter(c=>c!=='?'),...s.board],key=known.join('');if(key===oddsCacheKey)return oddsCache;oddsCacheKey=key;const pool=[...R].flatMap(r=>[...S].map(s=>r+s)).filter(c=>!known.includes(c)),counts=Array(9).fill(0),n=s.board.length===5?1:420;for(let k=0;k<n;k++){const sample=known.slice(),p=pool.slice();while(sample.length<Math.max(s.player.length+5,known.length)){const j=Math.floor(Math.random()*p.length);sample.push(p.splice(j,1)[0])}counts[evalHand(sample)[0]]++}oddsCache=counts.map((count,i)=>({count,i})).sort((a,b)=>b.count-a.count||b.i-a.i).slice(0,3).map((x,i)=>`<span>${i+1}. ${rankNames[x.i]}</span><span class="pct">${(x.count/n*100).toFixed(1)}%</span>`).join('');return oddsCache}
+function setTableCards(node,markup){
+ if(node.cardMarkup===markup)return;
+ node.innerHTML=markup;node.cardMarkup=markup;
+}
+function renderGame(){if(tableFX && tableModel!==game){tableFX.clear();delete tableFX.app.dataset.fold;tableModel=game}if(!gameMounted||game.s.phase==='ready')return;const s=game.s,q=id=>gameRoot.getElementById(id),can=s.phase==='betting'&&s.turn===0&&!s.pending&&!settings.paused,d=game.difficulty;gameRoot.querySelector('.info .sub').textContent='HEADS UP · '+d.label+' · BLINDS '+fmt(d.smallBlind)+' / '+fmt(d.bigBlind);q('campaign-tier').textContent=game.nextDifficulty.band>d.band?game.rank+' 달성 · 다음 판 적용':d.label;q('campaign-wins').textContent='누적 판 승리 '+fmt(s.wins)+'승';q('campaign-progress').style.width=(game.nextDifficulty.band>d.band?100:(s.wins%10)*10)+'%';q('bankruptcy-notice').hidden=s.phase!=='bankrupt';const nextBand=HoldemGame.difficultyForBand(Math.floor(s.wins/10)+1);q('campaign-next').textContent=game.nextDifficulty.band>d.band?'다음 판 '+game.nextDifficulty.label+' 진입':((Math.floor(s.wins/10)+1)*10)+'승: '+nextBand.label+' · '+fmt(nextBand.smallBlind)+' / '+fmt(nextBand.bigBlind);q('enemy-skill-name').textContent=d.skillName;q('enemy-skill-state').textContent=d.skill?(s.aiSkillUses+' / '+d.skillLimit+'회 · 한 판 기준'+(s.aiFocusRemaining?' · 집중 '+s.aiFocusRemaining+'행동':'')):'10승부터 상대 스킬 등장';const event=s.aiSkillEvent||s.aiSkillLog.at(-1);q('enemy-skill-event').textContent=event?'R'+event.round+' · '+event.text:'';q('enemy-skill-event').classList.toggle('triggered',!!s.aiSkillEvent);q('enemy-skill-log').replaceChildren();for(const e of [...s.aiSkillLog].reverse()){const li=document.createElement('li');li.textContent='R'+e.round+' · '+e.text;q('enemy-skill-log').append(li)}gameRoot.querySelector('.enemy-skill-log').hidden=s.aiSkillLog.length===0;gameRoot.querySelector('.app').classList.toggle('reduce-motion',!settings.motion);q('aiName').textContent=s.dealer===1?'BTN':'';q('buttonMarker').textContent=s.dealer===0?'· BTN':'';q('aiChips').textContent='◆ '+fmt(s.chips[1]);q('balance').textContent=fmt(s.chips[0]);q('pot').textContent='◆ '+fmt(game.pot);q('street').textContent=s.phase==='bankrupt'?'BANKRUPT':s.phase==='showdown'?'SHOWDOWN':['PRE-FLOP','FLOP','TURN','RIVER'][s.street];setTableCards(q('board'),Array.from({length:5},(_,i)=>card(s.board[i])).join(''));q('myHand').innerHTML=s.player.map(c=>card(c)).join('');q('aiHand').innerHTML=s.ai.map((c,i)=>card(c,!s.aiRevealed&&!s.peeked.includes(i)&&c!=='?')).join('');q('myStatus').textContent=s.chips[0]===0&&s.phase==='betting'?'ALL-IN':'BET ◆ '+fmt(s.streetPaid[0]);q('aiStatus').textContent=s.chips[1]===0&&s.phase==='betting'?'ALL-IN':'BET ◆ '+fmt(s.streetPaid[1]);q('notice').textContent=['roundOver','shopping'].includes(s.phase)?'':s.notice;q('myRank').textContent=s.player.includes('?')?'JOKER ×'+game.jokerCount+' · 쇼다운 자동 변환':(()=>{const cs=[...s.player,...s.board];if(cs.length>=5)return '현재: '+rankNames[evalHand(cs)[0]];const counts={};cs.forEach(c=>counts[c[0]]=(counts[c[0]]||0)+1);const v=Object.values(counts).sort((a,b)=>b-a);return '현재: '+(v[0]===4?'포카드':v[0]===3?'트리플':v[0]===2?(v[1]===2?'투 페어':'원 페어'):'하이 카드')})();q('odds').innerHTML=calculateOdds();q('odds').parentElement.querySelector('h3').textContent=game.jokerCount?'JOKER · 특수 패':'족보 확률 · TOP 3';q('turn').textContent=s.phase==='bankrupt'?'파산 · 게임 종료':settings.paused?'Ⅱ 일시 정지':s.phase==='betting'?(can?'▶ YOUR TURN':s.aiName+'의 차례'):s.phase==='shopping'?'대결 완료 · 상점 이용 가능':s.phase==='showdown'?'5장을 선택해 주세요':'라운드 종료';q('turn').classList.toggle('your-turn',can);q('call').textContent='TO CALL ◆ '+fmt(Math.min(game.need(0),s.chips[0]));for(const id of ['fold','check','raise','allin'])q(id).disabled=!can;q('fold').disabled||=s.focusRemaining>0;q('check').disabled||=s.focusRemaining>0;q('check').textContent=game.need(0)?'CALL '+fmt(Math.min(game.need(0),s.chips[0])):'CHECK';const max=s.chips[0]+s.streetPaid[0],min=Math.min(max,game.minRaise);q('amount').min=min;q('amount').max=Math.max(min,max);q('amount').disabled=!can||max<=s.current||s.chips[1]===0;q('raise').disabled=q('amount').disabled;const amount=Number(q('amount').value);if(amount<min||amount>max)q('amount').value=min;q('amountText').textContent=fmt(Number(q('amount').value));q('matchNo').textContent=s.match;q('roundNo').textContent=s.round;q('matchAi').textContent=s.aiName;q('matchMine').textContent=s.matchWins[0];q('matchTheirs').textContent=s.matchWins[1];q('matchTies').textContent=s.roundResults.filter(n=>n<0).length;q('matchesDone').textContent=s.played;q('matchStreak').textContent=s.streak;q('roundDots').innerHTML=Array.from({length:5},(_,i)=>`<span class="round-dot ${i<s.roundResults.length?(s.roundResults[i]===0?'win':s.roundResults[i]===1?'lose':'tie'):i===s.round-1?'active':''}">${i+1}</span>`).join('');q('pick').classList.toggle('show',s.phase==='showdown');if(s.phase==='showdown'){const all=[...s.player,...s.board];q('pickCards').innerHTML=all.map((c,i)=>`<button data-card="${i}" aria-label="${c} 선택" aria-pressed="${selected.includes(i)}" class="${selected.includes(i)?'selected':''}">${card(c)}</button>`).join('');q('pickCards').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.card);if(selected.includes(i))selected=selected.filter(v=>v!==i);else if(selected.length<5)selected.push(i);renderGame()});q('pickRank').textContent=selected.length===5?'선택한 패: '+rankNames[five(selected.map(i=>all[i]))[0]]:selected.length+' / 5장 선택';q('pickConfirm').disabled=selected.length!==5}q('special-note').textContent=s.phase==='bankrupt'?'새로 시작하려면 설정에서 기록을 초기화하세요.':s.jokerChange||(s.focusRemaining>0?`집중 ${game.factor}배 · ${s.focusRemaining}턴 남음`:'승리 이익 배율 ×'+game.profitFactor);CloverTable.extras(gameRoot,game,can,itemNames);const content=wins.get('game').el.querySelector('.window-content');let overlay=content.querySelector('.paused-overlay');if(settings.paused){if(!overlay){overlay=document.createElement('div');overlay.className='paused-overlay';overlay.innerHTML='<div>Ⅱ 게임을 일시 정지했습니다.<button>계속 플레이</button></div>';overlay.querySelector('button').onclick=()=>{settings.paused=false;persist();renderAll();scheduleAI()};content.append(overlay)}}else overlay?.remove()}
+const itemNames=['무료 배팅 부스트','배팅 회수','추가 카드','카드 엿보기'];
+function renderAux(id){const w=wins.get(id);if(!w)return;const c=w.el.querySelector('.window-content'),s=game.s,can=s.phase==='betting'&&s.turn===0&&!s.pending&&!settings.paused;
+ if(id==='shop'){w.updateShop ??= CloverShop.mount(w);w.updateShop()}
+ if(id==='skills'){c.innerHTML=`<h1>스킬</h1><p class="intro">강화에는 보유 칩을 사용합니다. 최대 Lv. ${game.levelCap}<br>대결 종료 후 강화할 수 있으며, 단계마다 비용이 증가합니다.</p><div class="app-summary"><span>보유 칩 <strong>${fmt(s.chips[0])}</strong></span><span>리볼버 탄약 <strong>${s.bullets}발</strong></span></div>`+[['행운의 리볼버',0,'⌁',`무작위로 나 또는 상대의 카드 1장을 교체합니다.<br>장탄수 ${game.magazine}발 · 이번 라운드 장전 ${s.loaded}발<br>이번 판 사용 ${s.revolverUses} / ${game.revolverLimit}회<br>다음 판에는 탄약을 최소 ${game.revolverLimit}발로 보충합니다.<br>강화 시 장탄수와 판당 사용 한도가 번갈아 증가합니다.`],['조커 카드',1,'★',`패시브 · 손패 배분 시 ${Math.round(game.jokerChance*100)}% 확률로 1장<br>액티브 · 칩 소모 없이 손패에 1장 추가, 판당 1회<br>패시브와 액티브로 조커를 최대 2장 보유할 수 있습니다.<br>두 장은 쇼다운에서 서로 다른 카드로 함께 최적 변환합니다.<br>이번 판 액티브 ${s.jokerUses} / 1회 · 강화마다 패시브 +2%p (최대 15%)`],['집중과 선택',3,'ϟ',`라운드당 1회 · 레이즈 ${game.focusFactor}배 / ${game.focusTurns}행동<br>집중 중에는 레이즈만 가능하고, 다른 액티브 스킬은 사용할 수 없습니다. 아이템은 사용할 수 있습니다.`]].map(([name,i,symbol,desc])=>{const max=s.levels[i]>=game.levelCap,disabled=!can||(i===0&&(s.focusRemaining>0||s.bullets<=0||s.loaded<=0||s.revolverUses>=game.revolverLimit))||(i===1&&(s.focusRemaining>0||s.jokerUses>=1||game.jokerCount>=2))||(i===3&&s.focusUsed);return `<div class="item-row"><span class="item-symbol">${symbol}</span><div class="item-info"><b>${name} <small>Lv. ${s.levels[i]}</small></b><p>${desc}</p>${i===3&&s.focusRemaining?`<small>집중 중 · ${s.focusRemaining}행동 남음</small>`:''}</div><div class="item-buttons"><button class="use" data-activate="${i}" ${disabled?'disabled':''}>${i===1?(s.jokerUses?'이번 판 사용 완료':'조커 1장 받기'):'사용'}</button><button data-upgrade="${i}" ${max||!game.shopOpen||s.chips[0]<game.upgradePrice(i)?'disabled':''}>${max?'강화 완료':'강화 · '+fmt(game.upgradePrice(i))+' 칩'}</button></div></div>`}).join('')+`<div class="item-row"><span class="item-symbol">◆</span><div class="item-info"><b>판 연승 보상 · 자동 적용</b><p>${s.streak}판 연승 · 승리 이익 ×${game.profitFactor}<br>판 연승마다 이익 배율 +0.1 · 최대 2배<br>배팅 원금은 그대로 지출하고 이익에만 배율을 적용합니다.</p></div></div><p class="small-text">칩을 강화에 사용하면 다음 판 배팅에 쓸 잔액이 줄어듭니다.<br>액티브 스킬은 내 차례에, 조커와 리볼버는 집중이 아닐 때 사용하세요.</p>`;c.querySelectorAll('[data-upgrade]').forEach(b=>b.onclick=()=>execute(()=>{const i=Number(b.dataset.upgrade),paid=game.upgradePrice(i);game.upgrade(i);notify('강화 완료 · '+fmt(paid)+' 칩 사용')}));c.querySelectorAll('[data-activate]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.activate);if(i===0)execute(()=>{game.beginRevolver();revolverDialog()});else execute(()=>{if(i===1)game.useJoker();else game.focus();notify(game.s.notice);focusApp('game')})})}
+ if(id==='settings'){c.innerHTML=`<h1>설정</h1><p class="intro">바탕화면과 플레이 환경을 설정합니다.</p><section class="progression-info"><b>자동 난이도 · 누적 판 승리 기준</b><p>등급 ${game.rank} · 누적 ${fmt(s.wins)}승 · 블라인드 ${fmt(game.smallBlind)} / ${fmt(game.bigBlind)}</p><details><summary>승리 수별 진행표</summary><table><thead><tr><th>누적 승리</th><th>등급</th><th>블라인드</th><th>상대 스킬</th></tr></thead><tbody>${[0,10,20,30,40,50].map(w=>{const d=HoldemGame.difficultyForWins(w);return `<tr><td>${w}승</td><td>${d.tier}</td><td>${fmt(d.smallBlind)} / ${fmt(d.bigBlind)}</td><td>${d.skillName}</td></tr>`}).join('')}</tbody></table><p>10승마다 다음 판부터 난이도·판돈이 상승합니다. 50승 이후에도 10승마다 판돈이 커집니다. 패배해도 누적 승리와 등급은 내려가지 않습니다.</p><p>라운드 정산 후 보유 칩이 0이면 파산으로 게임이 종료됩니다. 파산 자본 지원은 없습니다.</p><p>판돈 상승 시 차액만큼 시작 칩을 지원하고, 새 상대는 해당 판돈의 기본 칩으로 시작합니다. 상점·강화 비용도 같은 판돈 배율을 적용합니다.</p></details></section><div class="setting-row"><div><b>바탕화면</b><p>초원 배경의 밝기를 선택합니다.</p></div><select id="theme" aria-label="바탕화면"><option value="day">낮의 초원</option><option value="night">밤의 초원</option></select></div><div class="setting-row"><div><b>효과음</b><p>버튼 동작 시 레트로 효과음</p></div><button id="sound">${settings.sound?'켜짐':'꺼짐'}</button></div><div class="setting-row"><div><b>움직임 효과</b><p>끄면 AI 대기 시간이 짧아집니다.</p></div><button id="motion">${settings.motion?'켜짐':'꺼짐'}</button></div><div class="setting-row"><div><b>게임 일시 정지</b><p>현재 손패와 배팅은 유지됩니다.</p></div><button id="pause">${settings.paused?'계속하기':'일시 정지'}</button></div><div class="setting-row"><div><b>기록 백업</b><p>칩 · 아이템 · 스킬 · 진행 중인 판</p></div><button id="export">파일로 저장</button></div><div class="setting-row"><div><b>기록 불러오기</b><p>백업 파일 또는 기존 앱의 저장 JSON</p></div><button id="import">불러오기…</button><input id="save-file" type="file" accept=".json,application/json" hidden></div><div class="setting-row"><div><b>기록 초기화</b><p>칩, 전적, 아이템, 스킬 초기화</p></div><button class="danger" id="reset-record">초기화…</button></div><p class="small-text">${saveFailed?'저장을 사용할 수 없습니다. 백업을 권장합니다.':'이 브라우저에 진행 상황을 자동 저장합니다.'}</p>`;c.querySelector('#theme').value=settings.theme;c.querySelector('#theme').onchange=e=>{settings.theme=e.target.value;applySettings();persist()};for(const key of ['sound','motion'])c.querySelector('#'+key).onclick=()=>{settings[key]=!settings[key];applySettings();persist();renderAll();scheduleAI()};c.querySelector('#pause').onclick=()=>{settings.paused=!settings.paused;persist();renderAll();scheduleAI()};c.querySelector('#export').onclick=()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(game.s,null,2)],{type:'application/json'}));a.href=url;a.download='pixel-holdem-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};c.querySelector('#import').onclick=()=>c.querySelector('#save-file').click();c.querySelector('#save-file').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;const data=normalizeSave(JSON.parse(await file.text()));dialog('기록 불러오기','현재 진행 상황을 선택한 백업으로 바꾸시겠습니까?',()=>{game=new HoldemGame(data);selected=[];persist();renderAll();scheduleAI();announceRoom('ROOM_RECORD_CHANGED');notify('기록을 불러왔습니다.')})}catch(e){notify('기록을 불러올 수 없습니다: '+e.message)}};c.querySelector('#reset-record').onclick=()=>dialog('기록 초기화','칩, 전적, 아이템, 스킬을 초기화하시겠습니까? 이 브라우저에 저장된 기록이 바뀝니다.',()=>{game=new HoldemGame(null,Math.random,false);selected=[];if(wins.has('game')){wins.get('game').el.hidden=true;wins.get('game').task.classList.remove('active')}persist();renderAll();scheduleAI();announceRoom('ROOM_RECORD_CHANGED');notify('기록을 초기화했습니다. 게임 앱을 열어 시작하세요.')})}
+ if(id==='tutorial'&&!w.lesson&&!w.el.hidden){
+   const host=document.createElement('div');host.id='tutorial-host';c.append(host);
+   w.lesson=new MonsterTutorial(host,{
+     status:w.el.querySelector('[data-app-status]'),
+     get completed(){return tutorialCompleted},
+     foreground:()=>!w.minimized && activeId==='tutorial',
+     complete:completeTutorial, close:finishTutorial
+   });
+ }
+}
+function renderAll(){renderGame();for(const [id,w]of wins){if(id!=='game')renderAux(id);if(id==='tutorial')continue;w.el.querySelector('[data-app-status]').textContent=id==='game'?`${game.difficulty.tier} · ${game.s.wins}승 · 제 ${game.s.match}판 ${game.s.round}/5 · ${saveFailed?'저장 불가':'자동 저장'}`:id==='shop'?(game.shopOpen?'● 구매 가능':'▣ 대결 완료 후 구매 가능'):id==='skills'?`보유 칩 ${fmt(game.s.chips[0])}`:'준비 완료'}}
+function dialog(title,text,onConfirm,extra=null){document.querySelector('.dialog-backdrop')?.remove();const back=document.createElement('div');back.className='dialog-backdrop';back.innerHTML=`<section class="dialog-box" role="dialog" aria-modal="true" aria-label="${title}"><div class="window-title"><span>${title}</span></div><div class="dialog-copy"></div><div class="dialog-actions"><button data-cancel>취소</button><button data-confirm>확인</button></div></section>`;back.querySelector('.dialog-copy').textContent=text;if(extra)back.querySelector('.dialog-copy').append(extra);const previousPause=settings.paused;settings.paused=true;clearTimeout(aiTimer);const close=()=>{back.remove();settings.paused=previousPause;renderAll();scheduleAI()};back.querySelector('[data-cancel]').onclick=close;back.querySelector('[data-confirm]').onclick=()=>{close();onConfirm()};document.body.append(back);back.querySelector('[data-confirm]').focus();return back}
+function peekDialog(){const s=game.s,extra=document.createElement('div');extra.className='dialog-actions';extra.style.marginTop='20px';s.ai.forEach((_,i)=>{const b=document.createElement('button');b.textContent=`${i+1}번 카드`;b.disabled=s.peeked.includes(i);b.onclick=()=>{document.querySelector('.dialog-backdrop [data-cancel]').click();execute(()=>{game.useItem(3,i);notify(game.s.notice);focusApp('game')})};extra.append(b)});const modal=dialog('카드 엿보기','확인할 상대 손패를 선택하세요.',()=>{},extra);modal.querySelector('[data-confirm]').hidden=true}
+function revolverDialog(){const p=game.s.pending;if(!p)return;const extra=document.createElement('div');extra.className='revolver-card';extra.innerHTML=`<span class="preview-card ${p.before!=='?'&&'♥♦'.includes(p.before[1])?'red':''}">${p.before}</span><span>→</span><span class="preview-card">?</span>`;const modal=dialog('행운의 리볼버',`${p.player?'내':'상대'} ${p.slot+1}번 카드를 교체합니다. 총알 1발을 사용했습니다.`,()=>execute(()=>{game.commitRevolver();notify(game.s.notice);focusApp('game')}),extra);modal.querySelector('[data-cancel]').hidden=true;modal.querySelector('[data-confirm]').textContent='카드 교체'}
+function normalizeSave(data){if(!data||typeof data!=='object')throw Error('올바른 JSON 기록이 아닙니다.');if(data.Schema!==undefined){const native=data,conv=c=>c<0?'?':R[c%13]+'♣♦♥♠'[Math.floor(c/13)];data={schema:1,phase:['betting','showdown','roundOver','shopping'][native.Phase],match:native.Match,round:native.Round,dealer:native.Dealer,turn:native.Turn,street:native.Street,current:native.CurrentBet,chips:native.Chips,paid:native.Paid,streetPaid:native.StreetPaid,acted:native.Acted,freeBoost:native.FreeBoost,aiName:native.AiName,player:native.Player.map(conv),ai:native.Ai.map(conv),board:native.Board.map(conv),deck:native.Deck.map(conv),discard:native.Discard.map(conv),peeked:native.Peeked,inventory:native.Inventory,levels:native.Levels,bullets:native.Bullets,loaded:native.Loaded,revolverUses:native.RevolverUses,pending:native.Pending?{player:native.Pending.Player,slot:native.Pending.Slot,before:conv(native.Pending.Before)}:null,focusRemaining:native.FocusRemaining,focusUsed:native.FocusUsed,matchWins:native.MatchWins,roundResults:native.RoundResults,played:native.Played,wins:native.Wins,streak:native.Streak,bestStreak:native.BestStreak,lastBonus:native.LastBonus,lastPayout:native.LastPayout,lastWin:null,notice:native.Notice,result:native.Result,jokerChange:native.JokerChange,aiRevealed:native.AiRevealed}}if(data.roomEscape!==undefined&&![0,1,2,3].includes(data.roomEscape))throw Error('열쇠 기록이 올바르지 않습니다.');delete data.skillPoints;const int=n=>Number.isSafeInteger(n)&&n>=0,arr=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(int);if(data.schema!==1||!['ready','betting','showdown','roundOver','shopping','bankrupt'].includes(data.phase)||!arr(data.chips,2)||!arr(data.inventory,4)||!arr(data.levels,4)||!arr(data.paid,2)||!arr(data.streetPaid,2)||!arr(data.matchWins,2)||!Array.isArray(data.acted)||data.acted.length!==2||!data.acted.every(v=>typeof v==='boolean')||![data.match,data.round,data.street,data.turn,data.dealer,data.current,data.bullets,data.loaded,data.revolverUses,data.focusRemaining,data.freeBoost,data.streak,data.played,data.wins,data.bestStreak].every(int)||data.round<1||data.round>5||data.street>3||data.turn>1||data.dealer>1)throw Error('게임 데이터 형식이 맞지 않습니다.');for(const key of ['player','ai','board','deck','discard'])if(!Array.isArray(data[key])||!data[key].every(c=>c==='?'||typeof c==='string'&&c.length===2&&R.includes(c[0])&&S.includes(c[1])))throw Error('카드 데이터가 올바르지 않습니다.');if(!Array.isArray(data.peeked)||!data.peeked.every(i=>int(i)&&i<data.ai.length)||!Array.isArray(data.roundResults)||!data.roundResults.every(i=>[-1,0,1].includes(i))||((data.phase==='ready'||data.phase==='bankrupt'&&data.player.length===0)?(data.player.length!==0||data.ai.length!==0||data.board.length!==0||data.deck.length!==0):(data.player.length<2||data.ai.length<2||data.ai.length>4))||data.board.length>5||data.deck.length>52)throw Error('진행 정보가 올바르지 않습니다.');const cards=[...data.player,...data.ai,...data.board,...data.deck,...data.discard].filter(c=>c!=='?');if(new Set(cards).size!==cards.length)throw Error('중복된 카드가 있습니다.');if(data.phase==='bankrupt'&&(data.chips[0]!==0||data.paid.some(n=>n!==0)))throw Error('파산 기록이 올바르지 않습니다.');if(data.phase==='showdown'&&data.board.length!==5)throw Error('쇼다운 카드가 부족합니다.');if(data.pending&&(![true,false].includes(data.pending.player)||!int(data.pending.slot)||data.pending.slot>=(data.pending.player?data.player.length:data.ai.length)))throw Error('리볼버 상태가 올바르지 않습니다.');for(const k of ['aiName','notice','result','jokerChange'])if(typeof data[k]!=='string'||data[k].length>2000)throw Error('기록의 텍스트 형식이 맞지 않습니다.');if(data.itemUsed!==undefined&&(!Array.isArray(data.itemUsed)||data.itemUsed.length!==4||!data.itemUsed.every(v=>typeof v==='boolean')))throw Error('아이템 사용 정보가 올바르지 않습니다.');if(data.jokerUses!==undefined&&(!int(data.jokerUses)||data.jokerUses>1))throw Error('조커 사용 정보가 올바르지 않습니다.');if(data.player.filter(c=>c==='?').length>2||data.ai.filter(c=>c==='?').length>2)throw Error('조커는 최대 두 장입니다.');for(const k of ['jokerActiveUsed','passiveJoker'])if(data[k]!==undefined&&typeof data[k]!=='boolean')throw Error('조커 정보가 올바르지 않습니다.');for(const k of ['difficultyBand','aiSkillUses','aiFocusRemaining','aiSkillSerial','stageGrant'])if(data[k]!==undefined&&!int(data[k]))throw Error('난이도 진행 정보가 올바르지 않습니다.');if(data.difficultyBand!==undefined&&data.difficultyBand>Math.floor(data.wins/10))throw Error('승리 수보다 난이도가 높습니다.');for(const k of ['aiFocusUsed','aiJokerThisRound'])if(data[k]!==undefined&&typeof data[k]!=='boolean')throw Error('상대 스킬 정보가 올바르지 않습니다.');const validEvent=e=>e&&typeof e==='object'&&int(e.serial)&&['revolver','focus','joker'].includes(e.skill)&&typeof e.name==='string'&&e.name.length<80&&typeof e.text==='string'&&e.text.length<400&&int(e.match)&&int(e.round)&&e.round<=5;if(data.aiSkillEvent!=null&&!validEvent(data.aiSkillEvent))throw Error('상대 발동 정보가 올바르지 않습니다.');if(data.aiSkillLog!==undefined&&(!Array.isArray(data.aiSkillLog)||data.aiSkillLog.length>3||!data.aiSkillLog.every(validEvent)))throw Error('상대 기록이 올바르지 않습니다.');if(data.aiJokerChange!==undefined&&(typeof data.aiJokerChange!=='string'||data.aiJokerChange.length>2000))throw Error('상대 조커 정보가 올바르지 않습니다.');return data}
+function applySettings(){document.body.classList.toggle('desktop-night',settings.theme==='night');document.body.classList.toggle('reduce-motion',!settings.motion)}
+$('#start-button').onclick=()=>setStartMenu($('#start-menu').hidden);document.addEventListener('pointerdown',e=>{if(!e.target.closest('#start-menu')&&!e.target.closest('#start-button'))setStartMenu(false)});document.addEventListener('visibilitychange',scheduleAI);window.addEventListener('pagehide',persist);window.addEventListener('resize',()=>{for(const {el}of wins.values()){if(el.dataset.max)continue;if(parseInt(el.style.left)>innerWidth-100)el.style.left=Math.max(5,innerWidth-el.offsetWidth-10)+'px';if(parseInt(el.style.top)>innerHeight-100)el.style.top='10px'}});setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false}),1000);
+applySettings();persist();desktopInitialized=true;$('#clock').textContent=new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false});
+</script></body></html>

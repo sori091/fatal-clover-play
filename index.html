@@ -4,32 +4,35 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Fatal Clover</title>
-    <link rel="stylesheet" href="room-menu.css">
+    <link rel="stylesheet" href="release/f5b313e251dd/StreamingAssets/PixelHoldem/ui-theme.css">
+    <link rel="stylesheet" href="room-menu.css?v=f5b313e251dd">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <style>
       html,body,#unity-canvas{width:100%;height:100%;margin:0;overflow:hidden;background:#111;display:block}
       iframe{position:fixed;border:0;transform-origin:top left;background:#101810}
-      #computer-hint{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);color:white;background:#111c;padding:.5em 1em;font:18px sans-serif;pointer-events:none}
+      #computer-hint,#room-hint{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);padding:.5em 1em;font:18px/var(--fc-leading) var(--fc-font-ui);pointer-events:none}
       .look-unlocked{cursor:auto!important}
-      #look-prompt{position:fixed;z-index:2;bottom:6%;left:50%;transform:translateX(-50%);background:#111d;color:#fff;padding:.55em 1em;font:16px sans-serif;text-align:center;pointer-events:none}
+      #look-prompt{position:fixed;z-index:2;bottom:6%;left:50%;transform:translateX(-50%);padding:.55em 1em;font:16px/var(--fc-leading) var(--fc-font-ui);text-align:center;pointer-events:none}
       #look-prompt.drag-mode{top:2%;bottom:auto;font-size:14px}
       #look-prompt button{pointer-events:auto}
     </style>
   </head><body>
     <canvas id="unity-canvas" tabindex="0"></canvas>
-    <div id="computer-hint" hidden>[E] 컴퓨터 사용하기</div>
-    <div id="look-prompt" hidden role="status"><span></span> <button hidden>주소 복사</button></div>
-    <script src="room-input.js?v=2"></script>
-    <script src="computer.js"></script>
-    <script src="room-menu.js"></script>
-    <script src="Build/WebGL.loader.js?input=2"></script>
+    <div id="room-hint" class="fc-frame fc-dither" hidden role="status"></div>
+    <div id="computer-hint" class="fc-frame fc-dither" hidden>[E] 컴퓨터 사용하기</div>
+    <div id="look-prompt" class="fc-frame fc-dither" hidden role="status"><span></span> <button hidden>주소 복사</button></div>
+    <dialog id="fc-dialog" class="fc-frame" aria-labelledby="fc-dialog-message"><p id="fc-dialog-message"></p><footer><button type="button" data-cancel>취소</button><button type="button" data-ok>확인</button></footer></dialog>
+    <script src="room-input.js?v=f5b313e251dd"></script>
+    <script src="computer.js?v=f5b313e251dd"></script>
+    <script src="room-menu.js?v=f5b313e251dd"></script>
+    <script src="Build/WebGL.loader.js?v=f5b313e251dd"></script>
     <script>
       createUnityInstance(document.querySelector("#unity-canvas"), {
         arguments: [],
-        dataUrl: "Build/WebGL.data?input=2",
-        frameworkUrl: "Build/WebGL.framework.js?input=2",
-        codeUrl: "Build/WebGL.wasm?input=2",
-        streamingAssetsUrl: "StreamingAssets",
+        dataUrl: "Build/WebGL.data?v=f5b313e251dd",
+        frameworkUrl: "Build/WebGL.framework.js?v=f5b313e251dd",
+        codeUrl: "Build/WebGL.wasm?v=f5b313e251dd",
+        streamingAssetsUrl: "release/f5b313e251dd/StreamingAssets",
         companyName: "DefaultCompany",
         productName: "fatal clover",
         productVersion: "0.1.0",
@@ -40,7 +43,7 @@
         window.roomMenu.ready();
 
       }).catch((message) => {
-        alert(message);
+        window.roomMenu.message(String(message));
       });
     </script>
   </body>
